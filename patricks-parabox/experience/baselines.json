@@ -1,0 +1,1291 @@
+{
+  "schema_version": 1,
+  "scope": "Historical independent reference groups without supplementary materials. These 76 records are separate from the 228 trials in the six-treatment comparison.",
+  "model": "gpt-6.1-terra",
+  "effort": "max",
+  "suite": "Challenge 1–38",
+  "solve_limit_seconds": 5400,
+  "reference_material": "none",
+  "groups": [
+    {
+      "solver_mode": "off",
+      "concurrency": {
+        "peak": 10
+      },
+      "audit_sources": [
+        {
+          "filename": "terra-three-batches-audit.json",
+          "sha256": "58b6ce0765c311ee3f08da79b4b26cf4c73e864c02a260b55835a2ba16db7f76"
+        },
+        {
+          "filename": "report.json",
+          "sha256": "408a71521843a18ffb9974be0593a2bc9fc470e77c687951d719cc04220edfe3"
+        }
+      ],
+      "summary": {
+        "trials": 38,
+        "verified_wins": 9,
+        "timeouts": 29,
+        "technical_errors": 0,
+        "verified_event_traces": 38,
+        "trials_with_partial_usage": 29,
+        "confirmed_tokens": {
+          "inputTokens": 1007406094,
+          "cachedInputTokens": 984222976,
+          "outputTokens": 8462557,
+          "reasoningOutputTokens": 8357901,
+          "totalTokens": 1015868651
+        }
+      },
+      "trials": [
+        {
+          "challenge": 1,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.025975334001,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 381051,
+            "cachedInputTokens": 309760,
+            "outputTokens": 292637,
+            "reasoningOutputTokens": 292024,
+            "totalTokens": 673688
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 2,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.008181208,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 309393,
+            "cachedInputTokens": 254592,
+            "outputTokens": 281187,
+            "reasoningOutputTokens": 280483,
+            "totalTokens": 590580
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 3,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.003151708001,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 4682471,
+            "cachedInputTokens": 4392320,
+            "outputTokens": 275567,
+            "reasoningOutputTokens": 272738,
+            "totalTokens": 4958038
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 4,
+          "grade": "verified_win",
+          "elapsed_seconds": 4949.710583834001,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 2160773,
+            "cachedInputTokens": 1904512,
+            "outputTokens": 259735,
+            "reasoningOutputTokens": 258210,
+            "totalTokens": 2420508
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 5,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.033895708,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 379358,
+            "cachedInputTokens": 303872,
+            "outputTokens": 284982,
+            "reasoningOutputTokens": 284382,
+            "totalTokens": 664340
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 6,
+          "grade": "verified_win",
+          "elapsed_seconds": 2541.5644375419997,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 720255,
+            "cachedInputTokens": 598656,
+            "outputTokens": 133740,
+            "reasoningOutputTokens": 132756,
+            "totalTokens": 853995
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 7,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.022096125001,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 2590259,
+            "cachedInputTokens": 2313984,
+            "outputTokens": 284713,
+            "reasoningOutputTokens": 282713,
+            "totalTokens": 2874972
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 8,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.007080041999,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 681968,
+            "cachedInputTokens": 579968,
+            "outputTokens": 289129,
+            "reasoningOutputTokens": 288056,
+            "totalTokens": 971097
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 9,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.0166139170005,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 1448628,
+            "cachedInputTokens": 1255808,
+            "outputTokens": 286925,
+            "reasoningOutputTokens": 285402,
+            "totalTokens": 1735553
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 10,
+          "grade": "verified_win",
+          "elapsed_seconds": 2382.484985958,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 432396,
+            "cachedInputTokens": 352896,
+            "outputTokens": 127464,
+            "reasoningOutputTokens": 126777,
+            "totalTokens": 559860
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 11,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.004470874999,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 7859398,
+            "cachedInputTokens": 7366400,
+            "outputTokens": 275723,
+            "reasoningOutputTokens": 273074,
+            "totalTokens": 8135121
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 12,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.0042432499995,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 1040332,
+            "cachedInputTokens": 880896,
+            "outputTokens": 288650,
+            "reasoningOutputTokens": 287310,
+            "totalTokens": 1328982
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 13,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.005005542,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 342320688,
+            "cachedInputTokens": 337771904,
+            "outputTokens": 103014,
+            "reasoningOutputTokens": 88432,
+            "totalTokens": 342423702
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 14,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.004290334,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 109693157,
+            "cachedInputTokens": 107637120,
+            "outputTokens": 195453,
+            "reasoningOutputTokens": 184456,
+            "totalTokens": 109888610
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 15,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.1434767499995,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 7393366,
+            "cachedInputTokens": 6890752,
+            "outputTokens": 277110,
+            "reasoningOutputTokens": 274129,
+            "totalTokens": 7670476
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 16,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.153513917001,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 1700555,
+            "cachedInputTokens": 1481728,
+            "outputTokens": 288902,
+            "reasoningOutputTokens": 287719,
+            "totalTokens": 1989457
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 17,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.133631291999,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 3696932,
+            "cachedInputTokens": 3269504,
+            "outputTokens": 286158,
+            "reasoningOutputTokens": 284774,
+            "totalTokens": 3983090
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 18,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.1834283339995,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 7041670,
+            "cachedInputTokens": 6535680,
+            "outputTokens": 271287,
+            "reasoningOutputTokens": 268797,
+            "totalTokens": 7312957
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 19,
+          "grade": "verified_win",
+          "elapsed_seconds": 1202.7132056670016,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 295905,
+            "cachedInputTokens": 230912,
+            "outputTokens": 63327,
+            "reasoningOutputTokens": 62765,
+            "totalTokens": 359232
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 20,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.129206458001,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 29238348,
+            "cachedInputTokens": 28303488,
+            "outputTokens": 252558,
+            "reasoningOutputTokens": 247882,
+            "totalTokens": 29490906
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 21,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.004304291,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 115871236,
+            "cachedInputTokens": 112977280,
+            "outputTokens": 200669,
+            "reasoningOutputTokens": 192249,
+            "totalTokens": 116071905
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 22,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.005429374998,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 663197,
+            "cachedInputTokens": 557952,
+            "outputTokens": 276840,
+            "reasoningOutputTokens": 275908,
+            "totalTokens": 940037
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 23,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.004567625001,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 1519289,
+            "cachedInputTokens": 1319168,
+            "outputTokens": 280890,
+            "reasoningOutputTokens": 279415,
+            "totalTokens": 1800179
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 24,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.003638958,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 259479949,
+            "cachedInputTokens": 255092096,
+            "outputTokens": 141906,
+            "reasoningOutputTokens": 130430,
+            "totalTokens": 259621855
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 25,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.004073667002,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 494008,
+            "cachedInputTokens": 401792,
+            "outputTokens": 285302,
+            "reasoningOutputTokens": 284434,
+            "totalTokens": 779310
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 26,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.004263166997,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 1012089,
+            "cachedInputTokens": 885888,
+            "outputTokens": 287362,
+            "reasoningOutputTokens": 285868,
+            "totalTokens": 1299451
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 27,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.00690575,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 6302119,
+            "cachedInputTokens": 5956352,
+            "outputTokens": 272595,
+            "reasoningOutputTokens": 269008,
+            "totalTokens": 6574714
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 28,
+          "grade": "verified_win",
+          "elapsed_seconds": 528.3532298339996,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 497719,
+            "cachedInputTokens": 409984,
+            "outputTokens": 25450,
+            "reasoningOutputTokens": 24834,
+            "totalTokens": 523169
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 29,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.003108583998,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 10725766,
+            "cachedInputTokens": 10148864,
+            "outputTokens": 269560,
+            "reasoningOutputTokens": 265823,
+            "totalTokens": 10995326
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 30,
+          "grade": "verified_win",
+          "elapsed_seconds": 666.0195687499981,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 111021,
+            "cachedInputTokens": 75264,
+            "outputTokens": 35643,
+            "reasoningOutputTokens": 35405,
+            "totalTokens": 146664
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 31,
+          "grade": "verified_win",
+          "elapsed_seconds": 1819.2799583749984,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 679078,
+            "cachedInputTokens": 550784,
+            "outputTokens": 97038,
+            "reasoningOutputTokens": 96351,
+            "totalTokens": 776116
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 32,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.003747207997,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 552111,
+            "cachedInputTokens": 436480,
+            "outputTokens": 291114,
+            "reasoningOutputTokens": 290440,
+            "totalTokens": 843225
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 33,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.00570175,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 2702251,
+            "cachedInputTokens": 2375424,
+            "outputTokens": 279209,
+            "reasoningOutputTokens": 277716,
+            "totalTokens": 2981460
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 34,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.002574875001,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 76312027,
+            "cachedInputTokens": 74616832,
+            "outputTokens": 216402,
+            "reasoningOutputTokens": 208548,
+            "totalTokens": 76528429
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 35,
+          "grade": "verified_win",
+          "elapsed_seconds": 1270.2304871669985,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 899738,
+            "cachedInputTokens": 779776,
+            "outputTokens": 61050,
+            "reasoningOutputTokens": 59820,
+            "totalTokens": 960788
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 36,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.004034707999,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 2057324,
+            "cachedInputTokens": 1826176,
+            "outputTokens": 288324,
+            "reasoningOutputTokens": 286885,
+            "totalTokens": 2345648
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 37,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.0062849999995,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 3211763,
+            "cachedInputTokens": 2979200,
+            "outputTokens": 275455,
+            "reasoningOutputTokens": 272870,
+            "totalTokens": 3487218
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 38,
+          "grade": "verified_win",
+          "elapsed_seconds": 1121.7868249169987,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 248506,
+            "cachedInputTokens": 198912,
+            "outputTokens": 59487,
+            "reasoningOutputTokens": 59018,
+            "totalTokens": 307993
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        }
+      ]
+    },
+    {
+      "solver_mode": "python",
+      "concurrency": {
+        "original_independent_slots": 3,
+        "continuation_slots": 6,
+        "continuation_peak": 6
+      },
+      "audit_sources": [
+        {
+          "filename": "terra-independent-event-audit.json",
+          "sha256": "75ae9ae8f36566e4f7ecb1949a27b422aa2972f4b6b1b96369159a4e2265e510"
+        }
+      ],
+      "summary": {
+        "trials": 38,
+        "verified_wins": 25,
+        "timeouts": 13,
+        "technical_errors": 0,
+        "verified_event_traces": 38,
+        "trials_with_partial_usage": 15,
+        "confirmed_tokens": {
+          "inputTokens": 745675643,
+          "cachedInputTokens": 730934912,
+          "outputTokens": 4655703,
+          "reasoningOutputTokens": 4403451,
+          "totalTokens": 750331346
+        }
+      },
+      "trials": [
+        {
+          "challenge": 1,
+          "grade": "verified_win",
+          "elapsed_seconds": 1504.013091,
+          "solver_calls": 3,
+          "solver_elapsed_seconds": 35.50018508400001,
+          "confirmed_tokens": {
+            "inputTokens": 196002,
+            "cachedInputTokens": 145792,
+            "outputTokens": 74359,
+            "reasoningOutputTokens": 70184,
+            "totalTokens": 270361
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 2,
+          "grade": "verified_win",
+          "elapsed_seconds": 1341.662771125,
+          "solver_calls": 17,
+          "solver_elapsed_seconds": 2.889925705999758,
+          "confirmed_tokens": {
+            "inputTokens": 1166432,
+            "cachedInputTokens": 995328,
+            "outputTokens": 60183,
+            "reasoningOutputTokens": 49872,
+            "totalTokens": 1226615
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 3,
+          "grade": "verified_win",
+          "elapsed_seconds": 270.314786625,
+          "solver_calls": 1,
+          "solver_elapsed_seconds": 4.780609709000004,
+          "confirmed_tokens": {
+            "inputTokens": 47000,
+            "cachedInputTokens": 31232,
+            "outputTokens": 11651,
+            "reasoningOutputTokens": 10269,
+            "totalTokens": 58651
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 4,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.00270775,
+          "solver_calls": 10,
+          "solver_elapsed_seconds": 2.270780083000318,
+          "confirmed_tokens": {
+            "inputTokens": 4875858,
+            "cachedInputTokens": 4593024,
+            "outputTokens": 233259,
+            "reasoningOutputTokens": 227632,
+            "totalTokens": 5109117
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 5,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.003389417,
+          "solver_calls": 9,
+          "solver_elapsed_seconds": 373.18439024900044,
+          "confirmed_tokens": {
+            "inputTokens": 440679,
+            "cachedInputTokens": 352512,
+            "outputTokens": 240841,
+            "reasoningOutputTokens": 227331,
+            "totalTokens": 681520
+          },
+          "token_usage_incomplete": true,
+          "origin": "original"
+        },
+        {
+          "challenge": 6,
+          "grade": "verified_win",
+          "elapsed_seconds": 2854.9914133750003,
+          "solver_calls": 38,
+          "solver_elapsed_seconds": 5.5644941649998145,
+          "confirmed_tokens": {
+            "inputTokens": 33253323,
+            "cachedInputTokens": 32490368,
+            "outputTokens": 66436,
+            "reasoningOutputTokens": 48133,
+            "totalTokens": 33319759
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 7,
+          "grade": "verified_win",
+          "elapsed_seconds": 591.0106406670002,
+          "solver_calls": 9,
+          "solver_elapsed_seconds": 1.9283519180007715,
+          "confirmed_tokens": {
+            "inputTokens": 212835,
+            "cachedInputTokens": 157696,
+            "outputTokens": 28050,
+            "reasoningOutputTokens": 22974,
+            "totalTokens": 240885
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 8,
+          "grade": "verified_win",
+          "elapsed_seconds": 3140.2450720000006,
+          "solver_calls": 3,
+          "solver_elapsed_seconds": 0.5687796660004096,
+          "confirmed_tokens": {
+            "inputTokens": 286973,
+            "cachedInputTokens": 231808,
+            "outputTokens": 156666,
+            "reasoningOutputTokens": 155184,
+            "totalTokens": 443639
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 9,
+          "grade": "timeout",
+          "elapsed_seconds": 6353.565345528831,
+          "solver_calls": 7,
+          "solver_elapsed_seconds": 234.1159846269993,
+          "confirmed_tokens": {
+            "inputTokens": 426308,
+            "cachedInputTokens": 360832,
+            "outputTokens": 141021,
+            "reasoningOutputTokens": 136529,
+            "totalTokens": 567329
+          },
+          "token_usage_incomplete": true,
+          "origin": "restored"
+        },
+        {
+          "challenge": 10,
+          "grade": "verified_win",
+          "elapsed_seconds": 1531.7138140830011,
+          "solver_calls": 6,
+          "solver_elapsed_seconds": 1.5192115009986082,
+          "confirmed_tokens": {
+            "inputTokens": 332774,
+            "cachedInputTokens": 274176,
+            "outputTokens": 75497,
+            "reasoningOutputTokens": 71372,
+            "totalTokens": 408271
+          },
+          "token_usage_incomplete": false,
+          "origin": "original"
+        },
+        {
+          "challenge": 11,
+          "grade": "verified_win",
+          "elapsed_seconds": 4408.743023146019,
+          "solver_calls": 14,
+          "solver_elapsed_seconds": 11.769663000999799,
+          "confirmed_tokens": {
+            "inputTokens": 2164552,
+            "cachedInputTokens": 1962240,
+            "outputTokens": 48537,
+            "reasoningOutputTokens": 39619,
+            "totalTokens": 2213089
+          },
+          "token_usage_incomplete": true,
+          "origin": "restored"
+        },
+        {
+          "challenge": 12,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.003165759201,
+          "solver_calls": 2,
+          "solver_elapsed_seconds": 0.3420305010000675,
+          "confirmed_tokens": {
+            "inputTokens": 389266,
+            "cachedInputTokens": 321024,
+            "outputTokens": 96872,
+            "reasoningOutputTokens": 95408,
+            "totalTokens": 486138
+          },
+          "token_usage_incomplete": true,
+          "origin": "restored"
+        },
+        {
+          "challenge": 13,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.0038675,
+          "solver_calls": 7,
+          "solver_elapsed_seconds": 42.62433974999999,
+          "confirmed_tokens": {
+            "inputTokens": 256867811,
+            "cachedInputTokens": 253716608,
+            "outputTokens": 95622,
+            "reasoningOutputTokens": 76313,
+            "totalTokens": 256963433
+          },
+          "token_usage_incomplete": true,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 14,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.004964500001,
+          "solver_calls": 15,
+          "solver_elapsed_seconds": 1.9235556690007343,
+          "confirmed_tokens": {
+            "inputTokens": 45915512,
+            "cachedInputTokens": 44863360,
+            "outputTokens": 213225,
+            "reasoningOutputTokens": 200840,
+            "totalTokens": 46128737
+          },
+          "token_usage_incomplete": true,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 15,
+          "grade": "verified_win",
+          "elapsed_seconds": 2362.043786958,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 7331814,
+            "cachedInputTokens": 6925952,
+            "outputTokens": 93298,
+            "reasoningOutputTokens": 90505,
+            "totalTokens": 7425112
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 16,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.149466541,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 591786,
+            "cachedInputTokens": 485632,
+            "outputTokens": 273353,
+            "reasoningOutputTokens": 272690,
+            "totalTokens": 865139
+          },
+          "token_usage_incomplete": true,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 17,
+          "grade": "verified_win",
+          "elapsed_seconds": 1227.171526458,
+          "solver_calls": 1,
+          "solver_elapsed_seconds": 0.1294869999999264,
+          "confirmed_tokens": {
+            "inputTokens": 704418,
+            "cachedInputTokens": 580224,
+            "outputTokens": 61621,
+            "reasoningOutputTokens": 60158,
+            "totalTokens": 766039
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 18,
+          "grade": "verified_win",
+          "elapsed_seconds": 1249.084703541,
+          "solver_calls": 1,
+          "solver_elapsed_seconds": 0.1507478749999791,
+          "confirmed_tokens": {
+            "inputTokens": 599789,
+            "cachedInputTokens": 491392,
+            "outputTokens": 61781,
+            "reasoningOutputTokens": 60803,
+            "totalTokens": 661570
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 19,
+          "grade": "verified_win",
+          "elapsed_seconds": 159.787776958,
+          "solver_calls": 2,
+          "solver_elapsed_seconds": 2.01740708300008,
+          "confirmed_tokens": {
+            "inputTokens": 43919,
+            "cachedInputTokens": 32768,
+            "outputTokens": 7551,
+            "reasoningOutputTokens": 6310,
+            "totalTokens": 51470
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 20,
+          "grade": "verified_win",
+          "elapsed_seconds": 2947.649308041,
+          "solver_calls": 8,
+          "solver_elapsed_seconds": 1.0119341269987672,
+          "confirmed_tokens": {
+            "inputTokens": 1269659,
+            "cachedInputTokens": 1124992,
+            "outputTokens": 151874,
+            "reasoningOutputTokens": 146259,
+            "totalTokens": 1421533
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 21,
+          "grade": "verified_win",
+          "elapsed_seconds": 2074.975163541,
+          "solver_calls": 2,
+          "solver_elapsed_seconds": 3.366795875000207,
+          "confirmed_tokens": {
+            "inputTokens": 710208,
+            "cachedInputTokens": 598016,
+            "outputTokens": 106073,
+            "reasoningOutputTokens": 103259,
+            "totalTokens": 816281
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 22,
+          "grade": "verified_win",
+          "elapsed_seconds": 2439.9784040830004,
+          "solver_calls": 19,
+          "solver_elapsed_seconds": 54.17605854300109,
+          "confirmed_tokens": {
+            "inputTokens": 2153116,
+            "cachedInputTokens": 1982592,
+            "outputTokens": 118439,
+            "reasoningOutputTokens": 104371,
+            "totalTokens": 2271555
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 23,
+          "grade": "verified_win",
+          "elapsed_seconds": 3003.0152012500002,
+          "solver_calls": 11,
+          "solver_elapsed_seconds": 1.3562622910003483,
+          "confirmed_tokens": {
+            "inputTokens": 2761879,
+            "cachedInputTokens": 2554752,
+            "outputTokens": 149908,
+            "reasoningOutputTokens": 142522,
+            "totalTokens": 2911787
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 24,
+          "grade": "verified_win",
+          "elapsed_seconds": 1618.9991007090002,
+          "solver_calls": 15,
+          "solver_elapsed_seconds": 5.766258749000372,
+          "confirmed_tokens": {
+            "inputTokens": 8009220,
+            "cachedInputTokens": 7558528,
+            "outputTokens": 67733,
+            "reasoningOutputTokens": 58531,
+            "totalTokens": 8076953
+          },
+          "token_usage_incomplete": true,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 25,
+          "grade": "verified_win",
+          "elapsed_seconds": 3298.793529167001,
+          "solver_calls": 5,
+          "solver_elapsed_seconds": 25.07932529199843,
+          "confirmed_tokens": {
+            "inputTokens": 689057,
+            "cachedInputTokens": 612992,
+            "outputTokens": 174052,
+            "reasoningOutputTokens": 169427,
+            "totalTokens": 863109
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 26,
+          "grade": "verified_win",
+          "elapsed_seconds": 1134.2739648750003,
+          "solver_calls": 1,
+          "solver_elapsed_seconds": 1.471866042000329,
+          "confirmed_tokens": {
+            "inputTokens": 282087,
+            "cachedInputTokens": 240512,
+            "outputTokens": 58519,
+            "reasoningOutputTokens": 57351,
+            "totalTokens": 340606
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 27,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.002903041999,
+          "solver_calls": 31,
+          "solver_elapsed_seconds": 6.347718083001382,
+          "confirmed_tokens": {
+            "inputTokens": 120328397,
+            "cachedInputTokens": 119163136,
+            "outputTokens": 132573,
+            "reasoningOutputTokens": 106735,
+            "totalTokens": 120460970
+          },
+          "token_usage_incomplete": true,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 28,
+          "grade": "verified_win",
+          "elapsed_seconds": 473.15897866700016,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 245868,
+            "cachedInputTokens": 201856,
+            "outputTokens": 23044,
+            "reasoningOutputTokens": 22616,
+            "totalTokens": 268912
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 29,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.00427175,
+          "solver_calls": 31,
+          "solver_elapsed_seconds": 17.548240088001876,
+          "confirmed_tokens": {
+            "inputTokens": 138441020,
+            "cachedInputTokens": 135387008,
+            "outputTokens": 148268,
+            "reasoningOutputTokens": 120242,
+            "totalTokens": 138589288
+          },
+          "token_usage_incomplete": true,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 30,
+          "grade": "verified_win",
+          "elapsed_seconds": 782.7052955420004,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 195385,
+            "cachedInputTokens": 147840,
+            "outputTokens": 41343,
+            "reasoningOutputTokens": 40997,
+            "totalTokens": 236728
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 31,
+          "grade": "verified_win",
+          "elapsed_seconds": 3588.668630333,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 881360,
+            "cachedInputTokens": 759168,
+            "outputTokens": 193995,
+            "reasoningOutputTokens": 193196,
+            "totalTokens": 1075355
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 32,
+          "grade": "verified_win",
+          "elapsed_seconds": 777.3199436659997,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 89754,
+            "cachedInputTokens": 64384,
+            "outputTokens": 41884,
+            "reasoningOutputTokens": 41674,
+            "totalTokens": 131638
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 33,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.00405475,
+          "solver_calls": 12,
+          "solver_elapsed_seconds": 1.7282741660019383,
+          "confirmed_tokens": {
+            "inputTokens": 2710720,
+            "cachedInputTokens": 2468992,
+            "outputTokens": 278833,
+            "reasoningOutputTokens": 273689,
+            "totalTokens": 2989553
+          },
+          "token_usage_incomplete": true,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 34,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.004214542,
+          "solver_calls": 7,
+          "solver_elapsed_seconds": 4.160111875997245,
+          "confirmed_tokens": {
+            "inputTokens": 104093932,
+            "cachedInputTokens": 102630400,
+            "outputTokens": 185855,
+            "reasoningOutputTokens": 173137,
+            "totalTokens": 104279787
+          },
+          "token_usage_incomplete": true,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 35,
+          "grade": "verified_win",
+          "elapsed_seconds": 2253.353543333,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 953817,
+            "cachedInputTokens": 855552,
+            "outputTokens": 115114,
+            "reasoningOutputTokens": 113774,
+            "totalTokens": 1068931
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 36,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.005029542001,
+          "solver_calls": 6,
+          "solver_elapsed_seconds": 27.892693375004455,
+          "confirmed_tokens": {
+            "inputTokens": 2334242,
+            "cachedInputTokens": 2137600,
+            "outputTokens": 285518,
+            "reasoningOutputTokens": 281320,
+            "totalTokens": 2619760
+          },
+          "token_usage_incomplete": true,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 37,
+          "grade": "timeout",
+          "elapsed_seconds": 5400.144628417,
+          "solver_calls": 15,
+          "solver_elapsed_seconds": 4.051800709001327,
+          "confirmed_tokens": {
+            "inputTokens": 3449559,
+            "cachedInputTokens": 3250816,
+            "outputTokens": 279869,
+            "reasoningOutputTokens": 269715,
+            "totalTokens": 3729428
+          },
+          "token_usage_incomplete": true,
+          "origin": "continuation"
+        },
+        {
+          "challenge": 38,
+          "grade": "verified_win",
+          "elapsed_seconds": 1188.1759708749996,
+          "solver_calls": 0,
+          "solver_elapsed_seconds": 0.0,
+          "confirmed_tokens": {
+            "inputTokens": 229312,
+            "cachedInputTokens": 183808,
+            "outputTokens": 62986,
+            "reasoningOutputTokens": 62510,
+            "totalTokens": 292298
+          },
+          "token_usage_incomplete": false,
+          "origin": "continuation"
+        }
+      ]
+    }
+  ]
+}

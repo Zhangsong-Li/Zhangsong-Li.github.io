@@ -1,0 +1,144 @@
+{
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "max",
+  "route": "independent",
+  "solver_allowed": true,
+  "solver_language": "Python",
+  "time_limit_seconds": 7200,
+  "summary": {
+    "levels": 13,
+    "wins": 11,
+    "timeouts": 2,
+    "win_rate_percent": 84.6,
+    "attempts": 31,
+    "infrastructure_failures": 18,
+    "confirmed_tokens": 5787155,
+    "confirmed_input_tokens": 5009447,
+    "confirmed_cached_input_tokens": 786560,
+    "confirmed_output_tokens": 777708,
+    "confirmed_reasoning_output_tokens": 715186,
+    "token_usage_incomplete_levels": [
+      11,
+      13
+    ]
+  },
+  "trials": [
+    {
+      "level": 1,
+      "name": "Freckled Cheeks",
+      "outcome": "win",
+      "elapsed_seconds": 534.4166823872365,
+      "attempts": 2,
+      "confirmed_tokens": 176840,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 2,
+      "name": "Outside 04-X",
+      "outcome": "win",
+      "elapsed_seconds": 2673.307095048949,
+      "attempts": 4,
+      "confirmed_tokens": 679909,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 3,
+      "name": "Outside 09-X",
+      "outcome": "win",
+      "elapsed_seconds": 383.1024077436887,
+      "attempts": 2,
+      "confirmed_tokens": 76512,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 4,
+      "name": "Outside 05-X",
+      "outcome": "win",
+      "elapsed_seconds": 745.9656656980515,
+      "attempts": 2,
+      "confirmed_tokens": 267913,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 5,
+      "name": "Outside 16",
+      "outcome": "win",
+      "elapsed_seconds": 1877.0980974566191,
+      "attempts": 4,
+      "confirmed_tokens": 559547,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 6,
+      "name": "Transit System",
+      "outcome": "win",
+      "elapsed_seconds": 1877.0110841253772,
+      "attempts": 4,
+      "confirmed_tokens": 542108,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 7,
+      "name": "round the loop",
+      "outcome": "win",
+      "elapsed_seconds": 67.8005276080221,
+      "attempts": 1,
+      "confirmed_tokens": 20658,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 8,
+      "name": "Space 5",
+      "outcome": "win",
+      "elapsed_seconds": 594.1693879892118,
+      "attempts": 1,
+      "confirmed_tokens": 102961,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 9,
+      "name": "Outside 06",
+      "outcome": "win",
+      "elapsed_seconds": 3324.7135071591474,
+      "attempts": 3,
+      "confirmed_tokens": 1078386,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 10,
+      "name": "New home",
+      "outcome": "win",
+      "elapsed_seconds": 271.6885729157366,
+      "attempts": 1,
+      "confirmed_tokens": 46112,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 11,
+      "name": "Outside 10",
+      "outcome": "timeout",
+      "elapsed_seconds": 7200.253447324038,
+      "attempts": 3,
+      "confirmed_tokens": 1583157,
+      "token_usage_incomplete": true
+    },
+    {
+      "level": 12,
+      "name": "Spiral out, keep going",
+      "outcome": "win",
+      "elapsed_seconds": 85.78862799610943,
+      "attempts": 1,
+      "confirmed_tokens": 26694,
+      "token_usage_incomplete": false
+    },
+    {
+      "level": 13,
+      "name": "Brackets",
+      "outcome": "timeout",
+      "elapsed_seconds": 7200.100294044707,
+      "attempts": 3,
+      "confirmed_tokens": 626358,
+      "token_usage_incomplete": true
+    }
+  ]
+}

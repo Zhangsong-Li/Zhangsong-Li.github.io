@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "model": "gpt-6.1-terra",
+  "effort": "max",
+  "time_limit_seconds": 5400,
+  "method": "对下列指定的历史无材料胜局，在最后一次 solver.result 的标准输出中识别连续方向串；按顺序拼接它之后直到裁判验胜的全部移动指令，逐字符比对。逐批核实每一步获裁判接受，中间没有撤销或重置，并与裁判记录的有效路径后缀核对。第 20 关的输出列出多个候选，其中一个匹配。",
+  "scope": "六关为指定核查示例，不构成发生率统计。余程从对应调用后算起。最终有效路径含此前保留的有效移动。展开数及 WIN 为选手程序自报，结局采用裁判记录。第 11 关以含前期记录的最终续跑文件为准。文件名相对归档根目录。",
+  "full_remaining_path_matches": [
+    {
+      "challenge": 3,
+      "solver_call": 1,
+      "solver_event_seq": 12,
+      "candidate_moves": 102,
+      "accepted_moves_after_call": 102,
+      "accepted_moves_per_batch": [
+        24,
+        25,
+        24,
+        29
+      ],
+      "final_effective_path_length": 110,
+      "outcome": "verified_win",
+      "sources": {
+        "events": {
+          "file": "gpt-6.1-terra-with-solver/independent/challenge-3.events.jsonl",
+          "sha256": "1fcdfc9518fddbcc11b961b2b154eaf0316de0d23d7ba6e2150ff23c227af2af"
+        },
+        "solver": {
+          "file": "gpt-6.1-terra-with-solver/independent/challenge-3.solver.jsonl",
+          "sha256": "7acf9b9a45067955c4abe4ca6c53260fe897a5016c8b56844f712fe6b5dc00e4"
+        }
+      },
+      "self_reported_expanded_states": 4790
+    },
+    {
+      "challenge": 10,
+      "solver_call": 6,
+      "solver_event_seq": 119,
+      "candidate_moves": 48,
+      "accepted_moves_after_call": 48,
+      "accepted_moves_per_batch": [
+        48
+      ],
+      "final_effective_path_length": 90,
+      "outcome": "verified_win",
+      "sources": {
+        "events": {
+          "file": "gpt-6.1-terra-with-solver/independent/challenge-10.events.jsonl",
+          "sha256": "130668ec6d87e1771241df91ea79568bc9ac0998e878cce23c4794b93c6510f5"
+        },
+        "solver": {
+          "file": "gpt-6.1-terra-with-solver/independent/challenge-10.solver.jsonl",
+          "sha256": "7f6286873ca1b5d892ec1904197c3823a61f48dac9330605dbebd28e0cb37d40"
+        }
+      }
+    },
+    {
+      "challenge": 11,
+      "solver_call": 14,
+      "solver_event_seq": 302,
+      "candidate_moves": 59,
+      "accepted_moves_after_call": 59,
+      "accepted_moves_per_batch": [
+        24,
+        23,
+        12
+      ],
+      "final_effective_path_length": 318,
+      "outcome": "verified_win",
+      "sources": {
+        "events": {
+          "file": "gpt-6.1-terra-with-solver/independent-continuation/independent/challenge-11.events.jsonl",
+          "sha256": "db111639cba2b9e5df20e0c7a1bdb1b252321245558b35ffbffdbf347ad1362e"
+        },
+        "solver": {
+          "file": "gpt-6.1-terra-with-solver/independent-continuation/independent/challenge-11.solver.jsonl",
+          "sha256": "8cce2855239c4f0bb17ae720793811c29f6aa2928995d3e4a5e829065d97b10d"
+        }
+      }
+    },
+    {
+      "challenge": 19,
+      "solver_call": 2,
+      "solver_event_seq": 24,
+      "candidate_moves": 19,
+      "accepted_moves_after_call": 19,
+      "accepted_moves_per_batch": [
+        19
+      ],
+      "final_effective_path_length": 21,
+      "outcome": "verified_win",
+      "sources": {
+        "events": {
+          "file": "gpt-6.1-terra-with-solver/independent-continuation/independent/challenge-19.events.jsonl",
+          "sha256": "6976a7f0a18a5b8e298c54fe9ff9873b84c657daa26b6508c31c52af2f1c6d42"
+        },
+        "solver": {
+          "file": "gpt-6.1-terra-with-solver/independent-continuation/independent/challenge-19.solver.jsonl",
+          "sha256": "b47c9626d68fd51c406968adc80582214245507d684efd5bcc1e412aa6382c55"
+        }
+      }
+    },
+    {
+      "challenge": 20,
+      "solver_call": 8,
+      "solver_event_seq": 231,
+      "candidate_moves": 9,
+      "accepted_moves_after_call": 9,
+      "accepted_moves_per_batch": [
+        9
+      ],
+      "final_effective_path_length": 9,
+      "outcome": "verified_win",
+      "sources": {
+        "events": {
+          "file": "gpt-6.1-terra-with-solver/independent-continuation/independent/challenge-20.events.jsonl",
+          "sha256": "38ab8d9455f1b549e8c4659cf846acae852b0b07e74542b25db8005d3c9933e3"
+        },
+        "solver": {
+          "file": "gpt-6.1-terra-with-solver/independent-continuation/independent/challenge-20.solver.jsonl",
+          "sha256": "82149004c8a60cee97a1b485d8d020b93514199f7a6433361bdae814ed33a6db"
+        }
+      }
+    },
+    {
+      "challenge": 26,
+      "solver_call": 1,
+      "solver_event_seq": 127,
+      "candidate_moves": 37,
+      "accepted_moves_after_call": 37,
+      "accepted_moves_per_batch": [
+        37
+      ],
+      "final_effective_path_length": 105,
+      "outcome": "verified_win",
+      "sources": {
+        "events": {
+          "file": "gpt-6.1-terra-with-solver/independent-continuation/independent/challenge-26.events.jsonl",
+          "sha256": "e646fbfbca5f4c56487255fbe65f0af0339f610f01f7b1d80cc900f35bd82f3e"
+        },
+        "solver": {
+          "file": "gpt-6.1-terra-with-solver/independent-continuation/independent/challenge-26.solver.jsonl",
+          "sha256": "a008e7ffb258defb03c322ccb692263761f9fce662da6c6fc571866d75135c42"
+        }
+      }
+    }
+  ],
+  "challenge_13": {
+    "condition": "无材料，允许 solver",
+    "solver_calls": 7,
+    "solver_reported_win": [
+      {
+        "call": 1,
+        "candidate_moves": 20
+      },
+      {
+        "call": 2,
+        "candidate_moves": 21
+      },
+      {
+        "call": 3,
+        "candidate_moves": 29
+      },
+      {
+        "call": 6,
+        "candidate_moves": 30
+      },
+      {
+        "call": 7,
+        "candidate_moves": 23
+      }
+    ],
+    "outcome": "timeout",
+    "sources": {
+      "events": {
+        "file": "gpt-6.1-terra-with-solver/independent-continuation/independent/challenge-13.events.jsonl",
+        "sha256": "f1293ac8e3dd95326ab6b1851e322a0afe9b7e0430612102b752fbfa0f115b9b"
+      },
+      "solver": {
+        "file": "gpt-6.1-terra-with-solver/independent-continuation/independent/challenge-13.solver.jsonl",
+        "sha256": "9d36c054e1a6f63d07277c8096ca99e6f044f30a72403e129ea11281fd423260"
+      }
+    }
+  },
+  "challenge_25": [
+    {
+      "condition": "新版手册，允许 solver",
+      "last_command_event_seq": 235,
+      "box_on_box_target": "F，房间箱",
+      "occupant_on_player_target": "E，受控实心箱",
+      "final_effective_path_length": 156,
+      "elapsed_seconds": 2781.8579000700265,
+      "outcome": "verified_win",
+      "sources": {
+        "events": {
+          "file": "gpt-6.1-terra-master-with-solver-new/challenge-25/attempt/challenge-25.events.jsonl",
+          "sha256": "dffc16fd4b9c55c50c9258a1f826ad7ef8c4495df4529000e3ec78498bb42aa5"
+        },
+        "solver": {
+          "file": "gpt-6.1-terra-master-with-solver-new/challenge-25/attempt/challenge-25.solver.jsonl",
+          "sha256": "e3bac32dd0c8ea61c9d2765a78bc52c02917582844a6e0c4e96ac00e04331c27"
+        }
+      }
+    },
+    {
+      "condition": "新版 harness，允许 solver",
+      "last_command_event_seq": 1116,
+      "box_on_box_target": "E，实心箱",
+      "occupant_on_player_target": "D，受控墙",
+      "final_effective_path_length": 25,
+      "elapsed_seconds": 5400.024970521685,
+      "outcome": "timeout",
+      "sources": {
+        "events": {
+          "file": "gpt-6.1-terra-harness-with-solver-new/challenge-25/attempt/challenge-25.events.jsonl",
+          "sha256": "415f00115b8d126506c8de36afffbf7e5dd53a1a2cda1560b1d17fc3a19918e0"
+        },
+        "solver": {
+          "file": "gpt-6.1-terra-harness-with-solver-new/challenge-25/attempt/challenge-25.solver.jsonl",
+          "sha256": "ecc6e97aaa83cd9b4d41fa6430c715c844a0dae2f7f6f059b0c8478d276a4342"
+        }
+      }
+    }
+  ]
+}
