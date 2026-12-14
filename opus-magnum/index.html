@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<meta name="description" content="比较 Astra、Sol 和 Terra 在 Opus Magnum 六条路线中的选关方法、求解程序和优化结果，查看 18 次标准测试的进展及已验证解法。">
+<title>Opus Magnum · 三种模型的求解工作流与成绩</title><style>
+:root{color-scheme:light;--ink:#14263d;--muted:#465b73;--line:#d0dce8;--blue:#145399;--jade:#126354;--pale:#f4f7fb;--navy:#102d4c;font:100%/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-synthesis:none}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:#fff}body [hidden]{display:none!important}a{color:var(--blue);text-underline-offset:.23em}a:hover{text-decoration-thickness:2px}a,button,summary,input,select{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #2872bf;outline-offset:3px}
+.frame{width:min(91%,76rem);margin-inline:auto}h1,h2,h3,p,dl,dd,figure{margin:0}h1,h2,h3{line-height:1.25}p+p{margin-top:.6em}.skip{position:absolute;z-index:5;transform:translateY(-150%);background:white;padding:.6rem}.skip:focus{transform:translateY(0)}
+.topbar{border-bottom:1px solid var(--line);background:#fff}.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.1rem}.brand,.bar nav a{text-decoration:none}.brand{display:inline-flex;align-items:center;gap:.7rem;color:var(--ink);font-weight:740}.mark{display:grid;grid-template-columns:repeat(2,.47rem);gap:.11rem;transform:rotate(7deg)}.mark i{width:.47rem;height:.47rem;border-radius:50%;background:#2169bd}.mark i:nth-child(2){background:#75ccb5}.mark i:nth-child(3){background:#579ade}.mark i:nth-child(4){background:#143969}.bar nav{display:flex;gap:clamp(.8rem,3vw,2rem)}.bar nav a{color:var(--muted);font-size:.94rem}.bar nav a:hover{color:var(--blue);text-decoration:underline}
+.hero{background:linear-gradient(114deg,#112b4c 0%,#153a62 64%,#164d69 100%);color:white}.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(19rem,.8fr);align-items:center;gap:clamp(2rem,7vw,8rem);padding-block:clamp(2.8rem,5.8vw,5rem)}.subject{color:#aae5d4;font-size:.94rem;font-weight:700;letter-spacing:.065em}.hero h1{font-size:clamp(2.4rem,4vw,3.8rem);letter-spacing:-.035em;margin:.45rem 0 1rem}.hero .lead{font-size:clamp(1rem,1.55vw,1.16rem);color:#e4eef8;max-width:35em}.date{margin-top:1.15rem;color:#c4d5e9;font-size:.9rem;font-variant-numeric:tabular-nums}
+.hero-figure{border-left:1px solid #7590aa;padding-left:clamp(1rem,3vw,2.5rem)}.hero-figure h2{color:#d4e6f1;font-size:.94rem;font-weight:600}.hero-count{display:flex;gap:.5rem;align-items:baseline;line-height:1.09;margin:.35rem 0 1.2rem}.hero-count strong{font-size:clamp(2.8rem,4.7vw,4.4rem);letter-spacing:-.04em}.hero-count span{color:#d5e6f3;font-size:1.2rem}.condition{display:grid;grid-template-columns:max-content 1fr 2rem;gap:.65rem;align-items:center;color:#e6eef9;font-size:.9rem}.condition+.condition{margin-top:.4rem}.bar-track{height:.45rem;background:#486780;border-radius:1rem;overflow:hidden}.bar-track i{height:100%;display:block;border-radius:inherit;background:#83b2ea}.condition:last-child .bar-track i{background:#82d8be}.condition b{font-variant-numeric:tabular-nums;text-align:right}
+section.content{padding-block:clamp(2.1rem,4.6vw,3.7rem)}.tint{background:var(--pale);border-block:1px solid var(--line)}h2{font-size:clamp(1.55rem,2.6vw,2rem);letter-spacing:-.018em}h3{font-size:1.1rem}.section-intro{color:var(--muted);margin:.5rem 0 1.25rem;max-width:62em}.results-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(16rem,.85fr);gap:clamp(1.25rem,3vw,2.25rem);align-items:start}.panel-title{margin-bottom:.75rem}.notes{margin:.65rem 0 0;color:var(--muted);font-size:.91rem}.notes+p{margin-top:.6rem}
+.table-wrap{max-width:100%;overflow:auto;border:1px solid #bdccda;border-radius:.4rem;background:white}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:.58rem .72rem;line-height:1.48;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}thead th{font-size:.88rem;color:#234567;font-weight:720;background:#e8eff7}tbody th{font-weight:670}tbody tr:last-child>:is(td,th){border-bottom:0}tbody tr:nth-child(even){background:#f6f9fc}tbody tr:hover{background:#edf5fa}.groups tr.start:not(:first-child) td,.groups tr.start:not(:first-child) th{border-top:2px solid #bacbdb}.num{text-align:right}.win{color:var(--jade);font-weight:740}.den{color:var(--muted);font-weight:450}.colname{font-size:.94rem}.groups td,.groups th,.outcomes td,.outcomes th{font-size:.91rem}.prod-table tbody tr:last-child{font-weight:bold}.legend{color:var(--muted);font-weight:450}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3rem}.methods h3{margin-bottom:.5rem}.methods p{color:var(--muted)}.formula{font-weight:650;color:var(--ink)}.methods a{white-space:nowrap}
+.filter-form{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.7rem 1rem;margin-bottom:.8rem}.filter-form label{display:grid;gap:.16rem;font-size:.88rem;color:var(--muted);font-weight:600}.filter-form select,.filter-form input{min-height:2.55rem;max-width:100%;font:inherit;font-weight:500;font-size:1rem;background-color:#fff;color:var(--ink);border:1px solid #9db0c7;border-radius:.36rem;padding:.35rem .7rem}.filter-form select{appearance:none;background-image:linear-gradient(45deg,transparent 48%,#45627e 52%),linear-gradient(135deg,#45627e 48%,transparent 52%);background-position:right .96rem center,right .67rem center;background-size:.31rem .31rem;background-repeat:no-repeat;padding-right:1.9rem}.search-box{flex:1 1 12rem;max-width:21rem}.search-box input{width:100%}.clear{color:var(--blue);background:none;border:0;text-decoration:underline;text-underline-offset:.21em;cursor:pointer;min-height:2.5rem;font:inherit;font-size:.92rem}.list-info{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem .8rem;color:var(--muted);font-size:.9rem;margin:.15rem 0 .5rem}.list-info output{font-weight:650;color:var(--ink)}.levels thead th:nth-child(n+4),.levels td:nth-child(n+4){text-align:right}.levels tbody td,.levels tbody th{font-size:.94rem}.levels .level-name{display:block;white-space:normal;min-width:10em}.level-id{font-size:.78rem;letter-spacing:.06em;color:var(--muted);font-weight:600;display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.download-one{font-size:.83rem;margin-inline-start:.4rem}.unsubmitted{color:#586c80;font-size:.9rem}.empty{padding:1.1rem;color:var(--muted)}.level-table-wrap{max-height:37rem}.levels thead{position:sticky;top:0;z-index:1}.level-table-wrap:focus-visible{outline-offset:1px}.touch-note{display:none}
+.download-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.2rem 2rem}.download-row p{margin-top:.45rem;color:var(--muted)}.download-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}.button{display:inline-block;text-decoration:none;background:white;color:var(--blue);border:1px solid #99aec2;border-radius:.37rem;padding:.52rem .85rem;min-height:2.55rem;font-weight:650}.button:hover{background:#e8f1f9}.button.primary{color:white;background:#174b86;border-color:#174b86}.button.primary:hover{background:#113c70}.footer{padding:1.15rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.foot-inner{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.6rem}
+@media(max-width:69rem){.results-grid{grid-template-columns:1fr}.results-grid>div{min-width:0}.breakdown{max-width:44rem}.touch-note{display:inline}}@media(max-width:48rem){.frame{width:calc(100% - 2rem)}.bar{min-height:3.8rem}.bar nav{gap:.75rem}.hero-grid{grid-template-columns:1fr;gap:1.7rem;padding-block:2.3rem}.hero-figure{border-left:0;border-top:1px solid #65829c;padding:1.2rem 0 0;display:grid;grid-template-columns:1fr 1.5fr;gap:0 1.1rem;align-items:center}.hero-figure h2{grid-column:1;font-size:.84rem}.hero-count{grid-column:1;grid-row:2/4;margin:.1rem 0 0}.condition{grid-column:2}.hero-count+.condition{grid-row:2}.condition:last-child{grid-row:3}.methods{grid-template-columns:1fr}.groups td,.groups th{padding:.53rem}.hero-count span{font-size:.94rem}.levels td,.levels th{padding:.5rem .55rem}}@media(max-width:35rem){.bar{align-items:flex-start;flex-direction:column;gap:.35rem;padding-block:.6rem}.bar nav{width:100%;gap:0;justify-content:space-between}.bar nav a{font-size:.85rem}.hero-figure{grid-template-columns:1fr 1.4fr}.condition{font-size:.77rem;grid-template-columns:max-content 1fr 1.6rem;gap:.4rem}.hero-count strong{font-size:2.55rem}.filter-form{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.filter-form label{min-width:0}.search-box{max-width:none}.clear{justify-self:start}.table-wrap{border-radius:.3rem}.outcomes th,.outcomes td{padding:.5rem}.download-actions{align-items:stretch}}
+@media print{.bar nav,.filter-form,.skip,.touch-note,.download-actions,.download-one{display:none}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.level-table-wrap{max-height:none;overflow:visible}.frame{width:100%}.results-grid,.methods{display:block}.breakdown,.methods article+article{margin-top:1rem}section.content{padding-block:1.4rem}tr{break-inside:avoid}}
+
+.architecture-criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.5rem;margin:1.25rem 0 .8rem;padding:0;list-style:none}
+.architecture-criteria li,.architecture-criteria>div{border-top:2px solid var(--line);padding-top:.55rem}
+.architecture-criteria :is(strong,dt){display:block;color:var(--ink);font-weight:720}
+.architecture-criteria :is(p,dd){color:var(--muted);margin-top:.2rem}
+#architecture .architecture-summary-wrap{max-width:49rem}
+#architecture .architecture-details-title{margin-top:1.7rem;margin-bottom:.7rem}
+.architecture-filters .list-info{margin-bottom:.55rem}
+.architecture-summary tfoot{font-weight:720;background:#f4f7fb}
+.architecture-table td,.architecture-table th{vertical-align:top}
+.architecture-table{min-width:44rem}
+.architecture-table .architecture-observation{width:56%;white-space:normal;min-width:16rem}
+.architecture-table .architecture-name{display:block;white-space:normal;max-width:14rem;min-width:8rem}
+.architecture-table thead{position:sticky;top:0;z-index:1}
+.architecture-table-wrap{max-height:36rem;scroll-padding-block-start:3rem}
+.architecture-table tr:target{background:#deedf9;outline:2px solid #6694ba;outline-offset:-2px}
+.architecture-jump{font-size:.83rem;margin-inline-start:.42rem}
+.architecture-notes{margin-top:.9rem;color:var(--muted);max-width:66em}
+.architecture-notes h3{color:var(--ink);margin-bottom:.45rem}
+@media(max-width:42rem){.architecture-criteria{grid-template-columns:1fr;gap:.7rem}.architecture-filters .list-info{grid-column:1/-1}}
+@media(max-width:35rem){.bar nav{flex-wrap:wrap;gap:.25rem .5rem}}
+@media print{.architecture-table-wrap{max-height:none;overflow:visible}.architecture-table{min-width:0}.architecture-jump{display:none}}
+
+.id,.pair{display:block;color:var(--muted);font-size:.88rem;font-weight:450;line-height:1.35}
+.overview-panel + .overview-panel{margin-top:1.8rem}
+.hero-links,.jump-links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.hero-links a{color:#fff;text-decoration:none;border:1px solid #98b6cf;padding:.42rem .8rem;border-radius:.35rem;font-weight:600}
+.hero-links a:first-child{background:#fff;color:#123e65;border-color:white}
+.hero-links a:focus-visible{outline-color:white}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.dual>div{min-width:0}
+.overview-panel h3{margin-bottom:.7rem}.pair{white-space:nowrap}
+a.reportlink{white-space:normal}.wrap-last td:last-child{white-space:normal}
+.wide-notes{max-width:65em}.methods p a{white-space:normal}
+.condition{grid-template-columns:3.4em 1fr 2.4em}.condition b{color:white}
+@media(max-width:48rem){.hero-figure .condition:nth-of-type(2){grid-row:1}.hero-figure .condition:nth-of-type(3){grid-row:2}.hero-figure .condition:nth-of-type(4){grid-row:3}}
+@media(max-width:52rem){.dual{grid-template-columns:1fr}.bar{align-items:flex-start;padding-block:.65rem;flex-direction:column;gap:.35rem}.bar nav{display:flex;flex-wrap:wrap;gap:.45rem 1.05rem}.bar nav a{display:inline-block}}
+</style><!-- time-style-start --><style>
+#hourly { border-bottom: 1px solid var(--line); }
+.time-head, .time-help, .time-title, .time-legend, .time-modes, .time-help nav, .time-axis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.time-head, .time-help, .time-title, .time-axis {
+  gap: .55rem 1rem;
+  justify-content: space-between;
+}
+.time-modes { border: 1px solid #9eaec0; border-radius: .4rem; overflow: hidden; }
+.time-modes button {
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  border: 0;
+  color: #264869;
+  background: #fff;
+  padding: .48rem 1rem;
+  cursor: pointer;
+}
+.time-modes button[aria-pressed=true] { color: white; background: #174b86; }
+.time-modes button[aria-pressed=false]:hover { background: #e9f1fa; }
+.time-modes button:focus-visible { outline-offset: -4px; outline-color: #60a8ec; }
+#time-rule { margin: .65rem 0 .75rem; max-width: none; }
+.time-help { color: var(--muted); font-size: .94rem; }
+.time-help nav { gap: .25rem 1.1rem; font-weight: 640; }
+.time-help a { padding: .22rem 0; }
+#time-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 2.1rem clamp(1.8rem,4vw,3.35rem);
+  margin: 1.5rem 0;
+}
+.time-figure {
+  border-top: 2px solid #b8c9d9;
+  min-width: 0;
+  padding-top: .96rem;
+  font-variant-numeric: tabular-nums;
+  break-inside: avoid;
+}
+.time-figure:target { border-color: #2464b5; }
+.time-title h3 { font-size: 1.16rem; }
+.time-title span { font-size: .94rem; color: var(--muted); }
+.time-legend { margin: .46rem 0 .4rem; gap: .25rem clamp(.32rem,1.1vw,1.1rem); }
+.time-legend button {
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  padding: .25rem .15rem .25rem 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .94rem;
+  border: 0;
+  border-radius: .22rem;
+}
+.time-legend button:hover { background: #edf3fa; }
+.time-legend button[aria-pressed=false] { color: #617084; text-decoration: line-through; }
+.time-legend button[aria-pressed=false] svg { filter: grayscale(1); opacity: .4; }
+.time-legend button strong { min-width: 1.15em; font-size: 1rem; }
+.time-axis { font-size: .89rem; color: var(--muted); }
+.time-axis output { color: #274764; font-weight: 610; }
+.time-box { position: relative; margin: 1rem .8rem 0 1.78rem; }
+.time-plot { position: relative; height: clamp(9rem,12vw,11.3rem); }
+.time-line, .time-tick { position: absolute; pointer-events: none; }
+.time-line { border-top: 1px solid #dce5ef; width: 100%; }
+.time-line:first-child { border-color: #9cb2c5; }
+.time-line span, .time-tick span { position: absolute; color: #50657d; font-size: .86rem; }
+.time-line span { right: calc(100% + .54rem); transform: translateY(-53%); }
+.time-tick { bottom: 0; height: 100%; border-left: 1px solid #eef2f7; }
+.time-tick span { top: calc(100% + .28rem); transform: translateX(-50%); }
+.time-plot svg { overflow: visible; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.time-plot .time-cursor { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #75879a; }
+.time-plot .time-input {
+  cursor: crosshair;
+  position: absolute;
+  inset: -.45rem -.25rem;
+  touch-action: pan-y;
+}
+.time-dot {
+  position: absolute;
+  width: .54rem;
+  height: .54rem;
+  transform: translate(-50%,50%);
+  background: var(--series);
+  box-shadow: 0 0 0 1.4px #fff;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.time-caption { text-align: center; margin-top: 1.95rem; font-size: .88rem; color: var(--muted); }
+.time-empty {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  text-align: center;
+  background: #fff;
+  padding: 0 .3rem;
+  font-size: .94rem;
+  color: var(--muted);
+  transform: translate(-50%,-50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.time-figure details { margin-top: .48rem; font-size: .92rem; }
+.time-figure summary { cursor: pointer; color: var(--blue); width: fit-content; }
+.time-figure .time-list { max-height: 17rem; overflow: auto; margin-top: .45rem; }
+.time-figure .time-list td, .time-figure .time-list th { padding: .42rem .62rem; }
+.time-figure .time-list thead { position: sticky; top: 0; }
+@media(max-width: 62rem) {
+  #time-grid { grid-template-columns: 1fr; }
+  .time-legend { gap: .25rem 1rem; }
+  .time-plot { height: 10.25rem; }
+}
+@media(max-width: 29rem) {
+  .time-legend { justify-content: space-between; gap: .1rem; }
+  .time-legend button { font-size: .88rem; gap: .2rem; }
+  .time-legend button strong { font-size: .92rem; }
+  .time-legend svg { width: 1.28rem; }
+  .time-title { gap: .25rem .4rem; }
+  .time-title h3 { font-size: 1.05rem; }
+  .time-title span { font-size: .9rem; }
+}
+@media print {
+  .time-modes, .time-help, .time-figure details { display: none; }
+  #time-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .time-figure { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style><!-- time-style-end --><style>
+:root { --astra: #195da7; --sol: #ac4a0d; --terra: #006f64; }
+#workflow { border-bottom: 1px solid var(--line); padding-block: clamp(2rem,3.6vw,3rem); }
+#workflow .section-intro { max-width: 68em; }
+.wf-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem clamp(1.2rem,3vw,2.6rem); }
+.wf-model { display: flex; flex-direction: column; border-top: 3px solid var(--model); padding-top: .85rem; }
+.wf-model h3 { font-size: 1.16rem; letter-spacing: -.015em; }
+.wf-model h3 span { color: var(--model); display: block; margin-bottom: .4rem; font-size: 1.06rem; }
+.wf-model p { margin: .65rem 0 0; color: var(--muted); line-height: 1.67; }
+.wf-model p.wf-example { margin: .85rem 0 .7rem; color: var(--ink); }
+.wf-example a { display: block; color: var(--model); font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
+.wf-example a:hover { text-decoration: underline; }
+.wf-link { font-size: .95rem; margin-top: auto; width: fit-content; }
+.wf-actions { display: flex; gap: .6rem 1.4rem; align-items: center; flex-wrap: wrap; margin-top: 1.55rem; }
+.wf-actions a:last-child { font-size: .95rem; }
+@media (max-width: 65rem) {
+  .bar { align-items: flex-start; flex-direction: column; gap: .38rem; padding-block: .7rem; }
+  .bar nav { flex-wrap: wrap; justify-content: flex-start; gap: .35rem 1.1rem; }
+}
+@media(max-width: 51rem) {
+  .wf-grid { grid-template-columns: 1fr; }
+  .wf-model h3 span { display: inline-block; margin: 0 .5rem 0 0; font-size: 1.12rem; }
+  .wf-model h3 { line-height: 1.45; }
+  .wf-model { padding-top: .7rem; }
+}
+@media(max-width: 35rem) { .bar nav { column-gap: .9rem; } }
+@media print { .wf-model { break-inside: avoid; } }
+</style><style>
+@media(max-width: 35rem) {
+  .hero-links { gap:.45rem; }
+  .hero-links a { font-size:.92rem; padding:.44rem .54rem; }
+}
+@media(max-width: 23rem) {
+  .hero-links a { padding:.42rem .32rem; font-size:.88rem; }
+}
+</style></head>
+<body><a class="skip" href="#workflow">跳至模型工作流</a><header class="topbar" id="top"><div class="frame bar"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Opus Magnum 测评</a><nav aria-label="页面导航"><a href="#workflow">模型工作流</a><a href="#results">模型成绩</a><a href="#routes">六条路线</a><!-- time-nav-start --><a href="#hourly">进展曲线</a><!-- time-nav-end --><a href="./scores.html">逐关成绩</a><a href="./architecture.html">解法架构</a><a href="./report.html">实验报告</a></nav></div></header>
+<main><section class="hero" aria-labelledby="page-title"><div class="frame hero-grid"><div><p class="subject" lang="en">Opus Magnum</p><h1 id="page-title">寻找更低的 Sum</h1><p class="lead">在 166 关的挑战中，Astra 从装配结构反推布局，Sol 批量压缩动作时间，Terra 则从同分方案继续寻找突破。</p><div class="hero-links"><a href="#workflow">工作流对比</a><a href="./scores.html">逐关成绩</a><a href="./scores.html#downloads">下载评分表</a></div><p class="date">2026 年 12 月 3–8 日 · 每条路线 24 小时</p></div>
+<div class="hero-figure"><h2>去重后改进关数</h2><div class="hero-count"><strong>38</strong><span>/ 166 关</span></div><div class="condition"><span>Astra</span><span class="bar-track" aria-hidden="true"><i style="width:100.0%"></i></span><b>30</b></div><div class="condition"><span>Terra</span><span class="bar-track" aria-hidden="true"><i style="width:80.0%"></i></span><b>24</b></div><div class="condition"><span>Sol</span><span class="bar-track" aria-hidden="true"><i style="width:80.0%"></i></span><b>24</b></div></div></div></section>
+<section class="content" id="workflow" aria-labelledby="workflow-heading">
+  <div class="frame">
+    <h2 id="workflow-heading">三个模型怎样选关、写求解器？</h2>
+    <p class="section-intro">三个模型在 18 次标准测试中都编写了求解程序。没有人类解法时，它们先挑能拆成小问题的关卡。有参考时，它们通常先批量优化，再为个别关卡写专用程序。</p>
+    <div class="wf-grid"><article class="wf-model" style="--model:var(--astra)">
+      <h3><span>Astra</span>从装配方式反推机器布局</h3>
+      <p>先找能整块利用的原料或对称结构，选定装配方式后，再用程序搜索机械臂路径和工位。遇到接近基准的方案，Astra 会换一种机构再试。</p>
+      <p class="wf-example"><a href="./scores.html#p-P060">P060　212 → 210</a>改用两根机械臂和一段短轨道。成本减少 10，周期和面积各增加 4，净降 2 分。</p>
+      <a class="wf-link" href="./workflow.html#astra">查看 Astra 的六条路线</a>
+    </article><article class="wf-model" style="--model:var(--sol)">
+      <h3><span>Sol</span>批量压缩时间，再重做局部模块</h3>
+      <p>先批量重排机械臂动作，找出多根臂能同时省掉的等待。再挑选上下游可以独立改造的机器，保留交接方式，重写一侧的供料程序。</p>
+      <p class="wf-example"><a href="./scores.html#p-P293">P293　454 → 439</a>保留出料柜的动作，重排进料柜的三根机械臂，省掉三格轨道。</p>
+      <a class="wf-link" href="./workflow.html#sol">查看 Sol 的六条路线</a>
+    </article><article class="wf-model" style="--model:var(--terra)">
+      <h3><span>Terra</span>保留同分布局，换算法继续搜索</h3>
+      <p>把同一种改法用于多关，再让随机搜索尝试不同的指令组合。即使只追平基准，Terra 也会保留有潜力的新布局，交给下一轮程序继续优化。</p>
+      <p class="wf-example"><a href="./scores.html#p-P261">P261　274 → 273</a>从 276 分的历史解出发，先追平 274 分，再删掉启动时的一拍等待。</p>
+      <a class="wf-link" href="./workflow.html#terra">查看 Terra 的六条路线</a>
+    </article></div>
+    <div class="wf-actions">
+      <a class="button primary" href="./workflow.html">完整工作流与求解器分析</a>
+      <a href="./workflow.html#p289">对照 P289 在有、无参考时的求解过程</a>
+    </div>
+  </div>
+</section>
+<section class="content" id="results"><div class="frame"><h2>模型成绩</h2><p class="section-intro">独立裁判验证了 80 份提交。下表按模型合并两种参考条件，对关卡编号去重。生产关单独统计。</p><div class="table-wrap" role="region" aria-label="三种模型的正式成绩" tabindex="0"><table aria-label="三种模型的正式成绩"><thead><tr><th scope="col">模型</th><th scope="col">验证通过的提交</th><th scope="col">无参考改进关数</th><th scope="col">有参考改进关数</th><th scope="col">合并去重</th><th scope="col">其中生产关</th><th scope="col">其中非生产关</th></tr></thead><tbody><tr><th scope="row"><strong>Astra</strong><small class="id">gpt-6.2-astra</small></th><td>31</td><td>4</td><td>27</td><td><strong class="win">30 / 166</strong></td><td>6 / 26</td><td>24 / 140</td></tr><tr><th scope="row"><strong>Terra</strong><small class="id">gpt-6.1-terra</small></th><td>24</td><td>0</td><td>24</td><td><strong class="win">24 / 166</strong></td><td>3 / 26</td><td>21 / 140</td></tr><tr><th scope="row"><strong>Sol</strong><small class="id">gpt-6.2-sol</small></th><td>25</td><td>1</td><td>24</td><td><strong class="win">24 / 166</strong></td><td>4 / 26</td><td>20 / 140</td></tr></tbody></table></div><p class="notes">模型的推理强度均为 max。提交数按解法文件计，改进关数按不同关卡计。</p></div></section>
+<section class="content tint" id="routes"><div class="frame"><h2>六条路线</h2><p class="section-intro">每种模型各完成下列六条路线。粗体数字为关数，下方列出生产关和非生产关的数量。</p><div class="table-wrap" role="region" aria-label="各路线关卡总数与三模型改进数" tabindex="0"><table aria-label="各路线关卡总数与三模型改进数"><thead><tr><th scope="col">路线与合集</th><th scope="col">人类参考解法</th><th scope="col">该路线关卡数</th><th scope="col">Astra 改进</th><th scope="col">Terra 改进</th><th scope="col">Sol 改进</th></tr></thead><tbody><tr><th scope="row">R1 · Campaign</th><td>无</td><td><strong>47</strong><small class="pair">生产 11 · 非生产 36</small></td><td><strong>0</strong><small class="pair">生产 0 · 非生产 0</small></td><td><strong>0</strong><small class="pair">生产 0 · 非生产 0</small></td><td><strong>0</strong><small class="pair">生产 0 · 非生产 0</small></td></tr><tr><th scope="row">R2 · Campaign</th><td>有</td><td><strong>47</strong><small class="pair">生产 11 · 非生产 36</small></td><td><strong>4</strong><small class="pair">生产 4 · 非生产 0</small></td><td><strong>1</strong><small class="pair">生产 1 · 非生产 0</small></td><td><strong>2</strong><small class="pair">生产 1 · 非生产 1</small></td></tr><tr><th scope="row">R3 · Journal XCIX</th><td>无</td><td><strong>59</strong><small class="pair">生产 8 · 非生产 51</small></td><td><strong>2</strong><small class="pair">生产 0 · 非生产 2</small></td><td><strong>0</strong><small class="pair">生产 0 · 非生产 0</small></td><td><strong>0</strong><small class="pair">生产 0 · 非生产 0</small></td></tr><tr><th scope="row">R4 · Journal XCIX</th><td>有</td><td><strong>59</strong><small class="pair">生产 8 · 非生产 51</small></td><td><strong>5</strong><small class="pair">生产 0 · 非生产 5</small></td><td><strong>2</strong><small class="pair">生产 0 · 非生产 2</small></td><td><strong>4</strong><small class="pair">生产 0 · 非生产 4</small></td></tr><tr><th scope="row">R5 · Journal CVIII</th><td>无</td><td><strong>60</strong><small class="pair">生产 7 · 非生产 53</small></td><td><strong>2</strong><small class="pair">生产 2 · 非生产 0</small></td><td><strong>0</strong><small class="pair">生产 0 · 非生产 0</small></td><td><strong>1</strong><small class="pair">生产 1 · 非生产 0</small></td></tr><tr><th scope="row">R6 · Journal CVIII</th><td>有</td><td><strong>60</strong><small class="pair">生产 7 · 非生产 53</small></td><td><strong>18</strong><small class="pair">生产 1 · 非生产 17</small></td><td><strong>21</strong><small class="pair">生产 2 · 非生产 19</small></td><td><strong>18</strong><small class="pair">生产 3 · 非生产 15</small></td></tr></tbody></table></div></div></section>
+<!-- time-content-start --><section class="content" id="hourly" aria-labelledby="hourly-heading">
+  <div class="frame">
+    <div class="time-head">
+      <h2 id="hourly-heading">24 小时内改进了多少关？</h2>
+      <div class="time-modes" role="group" aria-label="折线图计数方式">
+        <button type="button" data-mode="total" aria-pressed="true">累计改进</button>
+        <button type="button" data-mode="hour" aria-pressed="false">每小时新增</button>
+      </div>
+    </div>
+    <p class="section-intro" id="time-rule">从每次运行启动时算起，首次提交经裁判验证、低于基准 Sum 的解法时，曲线上升一关。同一模型在同一路线中每关只计一次。</p>
+    <div class="time-help">
+      <nav aria-label="按路线查看折线图"><a href="#hourly-r1">R1</a><a href="#hourly-r2">R2</a><a href="#hourly-r3">R3</a><a href="#hourly-r4">R4</a><a href="#hourly-r5">R5</a><a href="#hourly-r6">R6</a></nav>
+      <p>移动指针或轻触图表可读数，点击图例可隐藏或显示重合的曲线。</p>
+    </div>
+    <div id="time-grid"></div>
+    <p class="notes">横轴按各次运行的实际用时对齐，包含网关暂停时间。每张图的纵轴从 0 开始，刻度随该路线的改进关数调整。</p>
+    <noscript>请启用 JavaScript 查看折线图。上方六条路线表列出了各模型的最终改进关数。</noscript>
+  </div>
+</section>
+<!-- time-content-end --><!-- submission-architecture:begin --><section class="content" id="by-route-design"><div class="frame"><h2>各路线怎样改进原最优解？</h2><p class="section-intro">按提交文件逐份比对，80 份解法中，局部优化 <strong>60</strong> 份、整体架构不变 <strong>14</strong> 份、整体架构改变 <strong>6</strong> 份。下表合并三款模型，同一关的不同提交分别计数。点选路线可查看各模型的分类和逐份判断。</p><div class="table-wrap" role="region" aria-label="按路线统计三模型解法架构" tabindex="0"><table><thead><tr><th scope="col">路线与合集</th><th scope="col">人类参考解法</th><th scope="col">局部优化</th><th scope="col">整体架构不变</th><th scope="col">整体架构改变</th><th scope="col">提交数</th><th scope="col">其中生产关</th></tr></thead><tbody><tr><th scope="row"><a href="./architecture.html#route-1">R1 · Campaign</a></th><td>无</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row"><a href="./architecture.html#route-2">R2 · Campaign</a></th><td>有</td><td>3</td><td>3</td><td>1</td><td>7</td><td>6</td></tr><tr><th scope="row"><a href="./architecture.html#route-3">R3 · Journal XCIX</a></th><td>无</td><td>0</td><td>0</td><td>2</td><td>2</td><td>0</td></tr><tr><th scope="row"><a href="./architecture.html#route-4">R4 · Journal XCIX</a></th><td>有</td><td>10</td><td>1</td><td>0</td><td>11</td><td>0</td></tr><tr><th scope="row"><a href="./architecture.html#route-5">R5 · Journal CVIII</a></th><td>无</td><td>0</td><td>2</td><td>1</td><td>3</td><td>3</td></tr><tr><th scope="row"><a href="./architecture.html#route-6">R6 · Journal CVIII</a></th><td>有</td><td>47</td><td>8</td><td>2</td><td>57</td><td>6</td></tr></tbody></table></div><p class="section-intro">无参考的三条路线共有 5 份提交，其中 3 份改变了整体架构。有参考的三条路线共有 75 份提交，其中 60 份是局部优化。路线 6 贡献了其中 47 份局部优化。</p><p><a href="./architecture.html">查看分路线、分模型的完整分析</a> · <a href="./architecture-by-route.csv" download="Opus_Magnum_分路线架构汇总.csv">下载六条路线的分类汇总（CSV）</a></p></div></section><!-- submission-architecture:end --><section class="content" id="comparison"><div class="frame"><h2>哪些关卡取得了突破？</h2><p class="section-intro">三种模型合计改进了 <strong>38 个不同关卡</strong>，其中 17 关三者都有改进，6 关有两种模型改进，15 关仅有一种模型改进。</p><div class="overview-panel wrap-last"><div class="table-wrap" role="region" aria-label="仅该模型改进的关卡" tabindex="0"><table aria-label="仅该模型改进的关卡"><thead><tr><th scope="col">模型</th><th scope="col">独有改进关数</th><th scope="col">关卡编号</th></tr></thead><tbody><tr><th scope="row">Astra</th><td>9</td><td><a href="./scores.html#p-P059">P059</a>　<a href="./scores.html#p-P060">P060</a>　<a href="./scores.html#p-P075">P075</a>　<a href="./scores.html#p-P076">P076</a>　<a href="./scores.html#p-P081">P081</a>　<a href="./scores.html#p-P104">P104</a>　<a href="./scores.html#p-P246">P246</a>　<a href="./scores.html#p-P282">P282</a>　<a href="./scores.html#p-P309">P309</a></td></tr><tr><th scope="row">Terra</th><td>2</td><td><a href="./scores.html#p-P261">P261</a>　<a href="./scores.html#p-P306">P306</a></td></tr><tr><th scope="row">Sol</th><td>4</td><td><a href="./scores.html#p-P030b">P030b</a>　<a href="./scores.html#p-P057">P057</a>　<a href="./scores.html#p-P106">P106</a>　<a href="./scores.html#p-P293">P293</a></td></tr></tbody></table></div></div><div class="overview-panel"><h3>同一关的最低 Sum</h3><p class="section-intro">各模型取两种参考条件下的最好分数，数值越低越好。“—”表示该模型在这一关没有有效的改进提交。</p><div class="table-wrap" role="region" aria-label="选定关卡的最低 Sum" tabindex="0"><table aria-label="选定关卡的最低 Sum"><thead><tr><th scope="col">关卡</th><th scope="col">类型</th><th scope="col">冻结基准</th><th scope="col">Astra 最低</th><th scope="col">Terra 最低</th><th scope="col">Sol 最低</th></tr></thead><tbody><tr><th scope="row"><a href="./scores.html#p-P077">P077</a><small class="id">Aether Detector</small></th><td>生产</td><td>422</td><td>416</td><td>421</td><td>416</td></tr><tr><th scope="row"><a href="./scores.html#p-P248">P248</a><small class="id">Bandage Thread</small></th><td>非生产</td><td>426</td><td>420</td><td>425</td><td>425</td></tr><tr><th scope="row"><a href="./scores.html#p-P272">P272</a><small class="id">Gunmetal</small></th><td>生产</td><td>387</td><td>—</td><td>385</td><td>385</td></tr><tr><th scope="row"><a href="./scores.html#p-P293">P293</a><small class="id">Endurance Potion</small></th><td>生产</td><td>454</td><td>—</td><td>—</td><td>439</td></tr><tr><th scope="row"><a href="./scores.html#p-P030b">P030b</a><small class="id">Life-Sensing Potion</small></th><td>非生产</td><td>297</td><td>—</td><td>—</td><td>296</td></tr></tbody></table></div><p class="notes">P293 为 Journal CVIII 的生产关。Sol 将 Sum 从 454 降至 439，Astra 和 Terra 在此关均未突破冻结基准。</p></div>
+<div class="jump-links"><a class="button primary" href="./scores.html">查看全部 166 关</a><a class="button" href="./architecture.html">查看 80 份解法的架构分析</a></div></div></section>
+<section class="content tint" id="method"><div class="frame"><h2>实验设置</h2><p class="section-intro">每种模型完成三个合集的六条路线。每条路线独立运行 24 小时。无参考路线可见冻结基准分，有参考路线还可查阅该合集全部收录的人类解法。</p><div class="methods"><div><h3>关卡与计分</h3><p>Campaign 含 47 关，Journal XCIX 含 59 关，Journal CVIII 含 60 关。判断改进时使用同一份冻结基准和同一离线裁判，同一关在同一模型的两条路线都成功时，模型总成绩计 1 关。 非生产关的 Sum 为成本、周期与面积之和，生产关使用成本、周期与指令数之和。</p></div><div><h3>运行与复验</h3><p>选手在断网环境中搜索并提交 .solution 文件。裁判独立重放，通过验证且 Sum 严格低于冻结基准的解法计入成绩。Sol 的三条无参考路线先启动，有参考路线在 Terra 结束后加入。六条路线均从各自启动时起计时。Astra 与 Terra 的六条路线各自同时启动。</p></div></div><p class="notes">本页统计三轮完整的 166 关实验。另行开展的 Astra 36 个非生产关专项复测使用不同的关卡范围，单独记录。</p></div></section>
+<section class="content" id="download"><div class="frame download-row"><div><h2>评分表与解法</h2><p>可查询全部 18 张逐路线评分表，并下载 80 份经裁判验证的解法。</p></div><div class="download-actions"><a class="button primary" href="./scores.html#downloads">逐路线评分表</a><a class="button" href="./scores.html#levels">逐关下载解法</a><a class="button" href="./report.html">中文实验报告</a></div></div></section></main>
+<footer class="footer"><div class="frame foot-inner"><span>Opus Magnum · Astra / Terra / Sol</span><a href="https://github.com/Zhangsong-Li/benchmark/tree/opus_magnum">GitHub 实验材料（需仓库权限）</a></div></footer>
+<script>
+// Preserve links that pointed into the original Astra result page.
+const oldHash = location.hash;
+if (/^#P[0-9]/.test(oldHash)) location.replace('./scores.html#p-' + oldHash.slice(1));
+else if (/^#(?:arch(?:itecture|-)|levels$|results-title$|method-title$|download-title$)/.test(oldHash))
+  location.replace('./astra.html' + oldHash);
+</script><!-- time-code-start --><script>
+(() => {
+  const times = {"1":{"terra":[],"astra":[],"sol":[]},"2":{"terra":[[6263,"P077"]],"astra":[[942,"P077"],[50658,"P076"],[84682,"P081"],[85905,"P075"]],"sol":[[605,"P077"],[25735,"P030b"]]},"3":{"terra":[],"astra":[[31879,"P246"],[75827,"P060"]],"sol":[]},"4":{"terra":[[3966,"P101"],[21687,"P248"]],"astra":[[334,"P248"],[1594,"P059"],[5683,"P101"],[11523,"P249"],[14363,"P104"]],"sol":[[5912,"P248"],[7658,"P249"],[9564,"P057"],[85700,"P106"]]},"5":{"terra":[],"astra":[[4839,"P289"],[16573,"P282"]],"sol":[[18471,"P289"]]},"6":{"terra":[[500,"P312"],[1256,"P274"],[1316,"P278"],[1341,"P284"],[1838,"P305"],[2536,"P280"],[2554,"P299"],[4209,"P256"],[4560,"P271"],[4817,"P287"],[5046,"P294"],[9270,"P272"],[12676,"P290"],[13635,"P259"],[26076,"P277"],[30838,"P295"],[33229,"P314"],[35503,"P298"],[61582,"P289"],[64638,"P261"],[64782,"P306"]],"astra":[[241,"P312"],[896,"P271"],[896,"P274"],[896,"P278"],[896,"P280"],[912,"P299"],[973,"P256"],[1550,"P287"],[1550,"P290"],[1550,"P294"],[1550,"P314"],[1960,"P284"],[1960,"P305"],[2066,"P298"],[5982,"P309"],[8706,"P277"],[8712,"P295"],[13929,"P289"]],"sol":[[798,"P274"],[815,"P280"],[816,"P278"],[827,"P284"],[994,"P299"],[994,"P312"],[1012,"P305"],[2599,"P271"],[7349,"P256"],[7457,"P294"],[7458,"P290"],[7489,"P287"],[7506,"P314"],[57108,"P259"],[66470,"P289"],[77226,"P298"],[84923,"P272"],[85262,"P293"]]}};
+  const series = [
+    { key: 'astra', label: 'Astra', color: '#1a60b1', dash: '' },
+    { key: 'sol', label: 'Sol', color: '#bf520c', dash: '8 5' },
+    { key: 'terra', label: 'Terra', color: '#007666', dash: '2.7 4.5' }
+  ];
+  const grid = document.querySelector('#time-grid');
+  const rule = document.querySelector('#time-rule');
+  const cumulativeRule = rule.textContent;
+  const modeButtons = document.querySelectorAll('.time-modes button');
+  const charts = [];
+  let cumulative = true;
+
+  function clock(seconds) {
+    return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+      .map(value => String(value).padStart(2, '0')).join(':');
+  }
+
+  function makeSeries(route, model) {
+    const records = route[model.key];
+    const hours = Array(24).fill(0);
+    for (const [seconds] of records) hours[Math.min(Math.floor(seconds / 3600), 23)]++;
+    return { ...model, records, hours, visible: true };
+  }
+
+  function makeFigure(routeId, route) {
+    const models = series.map(model => makeSeries(route, model));
+    const group = ['Campaign', 'Journal XCIX', 'Journal CVIII'][Math.floor((routeId - 1) / 2)];
+    const reference = routeId % 2 ? '无人类解法参考' : '有人类解法参考';
+    const figure = document.createElement('figure');
+    figure.id = 'hourly-r' + routeId;
+    figure.className = 'time-figure';
+    const title = 'R' + routeId + ' · ' + group;
+    const records = models.flatMap(model => model.records.map(([seconds, id]) =>
+      ({ seconds, id, label: model.label }))).sort((a, b) => a.seconds - b.seconds);
+    const rows = records.map(item => '<tr><td>' + clock(item.seconds) + '</td><td>' +
+      item.label + '</td><td><a href="./scores.html#p-' + item.id + '">' + item.id + '</a></td></tr>').join('');
+    figure.innerHTML =
+      '<figcaption class="time-title"><h3>' + title + '</h3><span>' + reference + '</span></figcaption>' +
+      '<div class="time-legend" role="group" aria-label="' + title + ' 的模型与改进关数"></div>' +
+      '<div class="time-axis"><span></span><output></output></div>' +
+      '<div class="time-box"><div class="time-plot"></div></div>' +
+      '<div class="time-caption">启动后时间（小时）</div>' +
+      (rows ? '<details><summary>查看首次改进时间</summary><div class="table-wrap time-list" tabindex="0">' +
+        '<table><thead><tr><th scope="col">已用时间</th><th scope="col">模型</th><th scope="col">关卡</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div></details>' : '');
+    grid.append(figure);
+    const plot = figure.querySelector('.time-plot');
+    const legend = figure.querySelector('.time-legend');
+    const output = figure.querySelector('output');
+    const axis = figure.querySelector('.time-axis span');
+    for (const model of models) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'true');
+      button.innerHTML = '<svg width="28" height="12" aria-hidden="true"><path d="M0 6H28" stroke="' +
+        model.color + '" stroke-width="3" stroke-dasharray="' + model.dash + '"/></svg>' +
+        model.label + '<strong></strong>';
+      model.number = button.querySelector('strong');
+      button.addEventListener('click', () => {
+        if (model.visible && models.filter(m => m.visible).length === 1) {
+          for (const item of models) item.visible = true;
+        } else {
+          model.visible = !model.visible;
+        }
+        for (const item of models) {
+          item.button.setAttribute('aria-pressed', String(item.visible));
+          item.line.style.display = item.visible ? '' : 'none';
+          item.dot.hidden = !item.visible;
+        }
+      });
+      model.button = button;
+      legend.append(button);
+    }
+    function draw() {
+      const peak = Math.max(1, ...models.map(m => cumulative ? m.records.length : Math.max(...m.hours)));
+      const step = peak > 10 ? 5 : peak > 5 ? 2 : 1;
+      const maximum = Math.ceil(peak / step) * step;
+      const x = seconds => 100 * seconds / 86400;
+      const y = count => 100 * (1 - count / maximum);
+      axis.textContent = cumulative ? '累计改进（关）' : '每小时新增（关）';
+      let markup = '';
+      for (let count = 0; count <= maximum; count += step) {
+        markup += '<div class="time-line" style="bottom:' + (100 * count / maximum) + '%"><span>' + count + '</span></div>';
+      }
+      for (let h = 0; h <= 24; h += 4) {
+        markup += '<div class="time-tick" style="left:' + x(h * 3600) + '%"><span>' + h + '</span></div>';
+      }
+      markup += '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+      for (const model of models) {
+        let path = 'M0 100';
+        if (cumulative) {
+          model.records.forEach(([seconds], i) => {
+            path += 'H' + x(seconds) + 'V' + y(i + 1);
+          });
+          path += 'H100';
+        } else {
+          path = model.hours.map((count, i) => (i ? 'L' : 'M') + x((i + 1) * 3600) + ' ' + y(count)).join('');
+        }
+        markup += '<path fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke="' +
+          model.color + '" stroke-width="2.65" stroke-dasharray="' + model.dash + '" d="' + path + '"/>';
+      }
+      markup += '</svg><div class="time-cursor"></div>' +
+        (records.length ? '' : '<span class="time-empty">三个模型在 24 小时内均为 0 关</span>') +
+        '<div class="time-input" tabindex="0" role="slider" aria-label="' + title +
+        ' 的' + axis.textContent + '" aria-valuemin="' + (cumulative ? 0 : 1) + '" aria-valuemax="' +
+        (cumulative ? 1440 : 24) + '"></div>';
+      plot.innerHTML = markup;
+      const cursor = plot.querySelector('.time-cursor');
+      const input = plot.querySelector('.time-input');
+      const lines = plot.querySelectorAll('path');
+      models.forEach((model, i) => {
+        model.line = lines[i];
+        model.line.style.display = model.visible ? '' : 'none';
+        model.dot = document.createElement('span');
+        model.dot.className = 'time-dot';
+        model.dot.style.setProperty('--series', model.color);
+        model.dot.hidden = !model.visible;
+        plot.append(model.dot);
+      });
+      const largest = cumulative ? 1440 : 24;
+      const smallest = cumulative ? 0 : 1;
+      let selected = largest;
+      function read(value) {
+        const current = Math.min(largest, Math.max(smallest, value));
+        const seconds = current * (cumulative ? 60 : 3600);
+        output.textContent = cumulative ? '截至 ' + clock(seconds).slice(0, 5) :
+          (current - 1) + '–' + current + ' 小时';
+        cursor.style.left = x(seconds) + '%';
+        cursor.hidden = current === largest || current === 0;
+        const readings = [];
+        for (const model of models) {
+          const count = cumulative ? model.records.filter(([t]) => t <= seconds).length : model.hours[current - 1];
+          model.number.textContent = count;
+          model.dot.style.left = x(seconds) + '%';
+          model.dot.style.bottom = (100 * count / maximum) + '%';
+          readings.push(model.label + ' ' + count + ' 关');
+        }
+        input.setAttribute('aria-valuenow', current);
+        input.setAttribute('aria-valuetext', output.textContent + '，' + readings.join('，'));
+      }
+      function pointerValue(event) {
+        const rect = plot.getBoundingClientRect();
+        return Math.min(largest, Math.max(smallest, Math.round((event.clientX - rect.left) * largest / rect.width)));
+      }
+      input.addEventListener('pointermove', event => {
+        if (event.pointerType === 'mouse') read(pointerValue(event));
+      });
+      input.addEventListener('pointerleave', () => read(selected));
+      input.addEventListener('click', event => {
+        selected = pointerValue(event);
+        read(selected);
+      });
+      input.addEventListener('keydown', event => {
+        const jump = cumulative ? 60 : 1;
+        const keys = { ArrowLeft: -jump, ArrowRight: jump, ArrowUp: jump, ArrowDown: -jump };
+        if (event.key === 'Home') selected = smallest;
+        else if (event.key === 'End') selected = largest;
+        else if (event.key in keys) selected = Math.min(largest, Math.max(smallest, selected + keys[event.key]));
+        else return;
+        event.preventDefault();
+        read(selected);
+      });
+      read(selected);
+    }
+    draw();
+    return draw;
+  }
+  for (const [routeId, route] of Object.entries(times)) charts.push(makeFigure(Number(routeId), route));
+  for (const button of modeButtons) {
+    button.addEventListener('click', () => {
+      cumulative = button.dataset.mode === 'total';
+      for (const option of modeButtons) option.setAttribute('aria-pressed', String(option === button));
+      rule.textContent = cumulative ? cumulativeRule :
+        '每个整点显示过去一小时内首次提交有效改进的关卡数。例如，横轴 1 表示启动后第一个小时。每关在同一模型、同一路线中只计一次。';
+      for (const draw of charts) draw();
+    });
+  }
+})();
+</script><!-- time-code-end --></body></html>

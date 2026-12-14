@@ -1,0 +1,19 @@
+﻿路线,合集,人类参考解法,模型,局部优化,整体架构不变,整体架构改变,提交数,生产关局部优化,生产关整体架构不变,生产关整体架构改变,非生产关局部优化,非生产关整体架构不变,非生产关整体架构改变
+1,Campaign,无,Astra,0,0,0,0,0,0,0,0,0,0
+1,Campaign,无,Sol,0,0,0,0,0,0,0,0,0,0
+1,Campaign,无,Terra,0,0,0,0,0,0,0,0,0,0
+2,Campaign,有,Astra,1,2,1,4,1,2,1,0,0,0
+2,Campaign,有,Sol,2,0,0,2,1,0,0,1,0,0
+2,Campaign,有,Terra,0,1,0,1,0,1,0,0,0,0
+3,Journal XCIX,无,Astra,0,0,2,2,0,0,0,0,0,2
+3,Journal XCIX,无,Sol,0,0,0,0,0,0,0,0,0,0
+3,Journal XCIX,无,Terra,0,0,0,0,0,0,0,0,0,0
+4,Journal XCIX,有,Astra,4,1,0,5,0,0,0,4,1,0
+4,Journal XCIX,有,Sol,4,0,0,4,0,0,0,4,0,0
+4,Journal XCIX,有,Terra,2,0,0,2,0,0,0,2,0,0
+5,Journal CVIII,无,Astra,0,1,1,2,0,1,1,0,0,0
+5,Journal CVIII,无,Sol,0,1,0,1,0,1,0,0,0,0
+5,Journal CVIII,无,Terra,0,0,0,0,0,0,0,0,0,0
+6,Journal CVIII,有,Astra,16,1,1,18,1,0,0,15,1,1
+6,Journal CVIII,有,Sol,17,1,0,18,2,1,0,15,0,0
+6,Journal CVIII,有,Terra,14,6,1,21,1,1,0,13,5,1

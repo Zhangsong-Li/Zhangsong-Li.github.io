@@ -1,0 +1,249 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opus Magnum · 三模型工作流与求解器</title>
+<style>
+:root{color-scheme:light;--ink:#14263d;--muted:#465b73;--line:#d0dce8;--blue:#145399;--jade:#126354;--pale:#f4f7fb;--navy:#102d4c;font:100%/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-synthesis:none}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:#fff}body [hidden]{display:none!important}a{color:var(--blue);text-underline-offset:.23em}a:hover{text-decoration-thickness:2px}a,button,summary,input,select{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #2872bf;outline-offset:3px}
+.frame{width:min(91%,76rem);margin-inline:auto}h1,h2,h3,p,dl,dd,figure{margin:0}h1,h2,h3{line-height:1.25}p+p{margin-top:.6em}.skip{position:absolute;z-index:5;transform:translateY(-150%);background:white;padding:.6rem}.skip:focus{transform:translateY(0)}
+.topbar{border-bottom:1px solid var(--line);background:#fff}.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.1rem}.brand,.bar nav a{text-decoration:none}.brand{display:inline-flex;align-items:center;gap:.7rem;color:var(--ink);font-weight:740}.mark{display:grid;grid-template-columns:repeat(2,.47rem);gap:.11rem;transform:rotate(7deg)}.mark i{width:.47rem;height:.47rem;border-radius:50%;background:#2169bd}.mark i:nth-child(2){background:#75ccb5}.mark i:nth-child(3){background:#579ade}.mark i:nth-child(4){background:#143969}.bar nav{display:flex;gap:clamp(.8rem,3vw,2rem)}.bar nav a{color:var(--muted);font-size:.94rem}.bar nav a:hover{color:var(--blue);text-decoration:underline}
+.hero{background:linear-gradient(114deg,#112b4c 0%,#153a62 64%,#164d69 100%);color:white}.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(19rem,.8fr);align-items:center;gap:clamp(2rem,7vw,8rem);padding-block:clamp(2.8rem,5.8vw,5rem)}.subject{color:#aae5d4;font-size:.94rem;font-weight:700;letter-spacing:.065em}.hero h1{font-size:clamp(2.4rem,4vw,3.8rem);letter-spacing:-.035em;margin:.45rem 0 1rem}.hero .lead{font-size:clamp(1rem,1.55vw,1.16rem);color:#e4eef8;max-width:35em}.date{margin-top:1.15rem;color:#c4d5e9;font-size:.9rem;font-variant-numeric:tabular-nums}
+.hero-figure{border-left:1px solid #7590aa;padding-left:clamp(1rem,3vw,2.5rem)}.hero-figure h2{color:#d4e6f1;font-size:.94rem;font-weight:600}.hero-count{display:flex;gap:.5rem;align-items:baseline;line-height:1.09;margin:.35rem 0 1.2rem}.hero-count strong{font-size:clamp(2.8rem,4.7vw,4.4rem);letter-spacing:-.04em}.hero-count span{color:#d5e6f3;font-size:1.2rem}.condition{display:grid;grid-template-columns:max-content 1fr 2rem;gap:.65rem;align-items:center;color:#e6eef9;font-size:.9rem}.condition+.condition{margin-top:.4rem}.bar-track{height:.45rem;background:#486780;border-radius:1rem;overflow:hidden}.bar-track i{height:100%;display:block;border-radius:inherit;background:#83b2ea}.condition:last-child .bar-track i{background:#82d8be}.condition b{font-variant-numeric:tabular-nums;text-align:right}
+section.content{padding-block:clamp(2.1rem,4.6vw,3.7rem)}.tint{background:var(--pale);border-block:1px solid var(--line)}h2{font-size:clamp(1.55rem,2.6vw,2rem);letter-spacing:-.018em}h3{font-size:1.1rem}.section-intro{color:var(--muted);margin:.5rem 0 1.25rem;max-width:62em}.results-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(16rem,.85fr);gap:clamp(1.25rem,3vw,2.25rem);align-items:start}.panel-title{margin-bottom:.75rem}.notes{margin:.65rem 0 0;color:var(--muted);font-size:.91rem}.notes+p{margin-top:.6rem}
+.table-wrap{max-width:100%;overflow:auto;border:1px solid #bdccda;border-radius:.4rem;background:white}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:.58rem .72rem;line-height:1.48;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}thead th{font-size:.88rem;color:#234567;font-weight:720;background:#e8eff7}tbody th{font-weight:670}tbody tr:last-child>:is(td,th){border-bottom:0}tbody tr:nth-child(even){background:#f6f9fc}tbody tr:hover{background:#edf5fa}.groups tr.start:not(:first-child) td,.groups tr.start:not(:first-child) th{border-top:2px solid #bacbdb}.num{text-align:right}.win{color:var(--jade);font-weight:740}.den{color:var(--muted);font-weight:450}.colname{font-size:.94rem}.groups td,.groups th,.outcomes td,.outcomes th{font-size:.91rem}.prod-table tbody tr:last-child{font-weight:bold}.legend{color:var(--muted);font-weight:450}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3rem}.methods h3{margin-bottom:.5rem}.methods p{color:var(--muted)}.formula{font-weight:650;color:var(--ink)}.methods a{white-space:nowrap}
+.filter-form{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.7rem 1rem;margin-bottom:.8rem}.filter-form label{display:grid;gap:.16rem;font-size:.88rem;color:var(--muted);font-weight:600}.filter-form select,.filter-form input{min-height:2.55rem;max-width:100%;font:inherit;font-weight:500;font-size:1rem;background-color:#fff;color:var(--ink);border:1px solid #9db0c7;border-radius:.36rem;padding:.35rem .7rem}.filter-form select{appearance:none;background-image:linear-gradient(45deg,transparent 48%,#45627e 52%),linear-gradient(135deg,#45627e 48%,transparent 52%);background-position:right .96rem center,right .67rem center;background-size:.31rem .31rem;background-repeat:no-repeat;padding-right:1.9rem}.search-box{flex:1 1 12rem;max-width:21rem}.search-box input{width:100%}.clear{color:var(--blue);background:none;border:0;text-decoration:underline;text-underline-offset:.21em;cursor:pointer;min-height:2.5rem;font:inherit;font-size:.92rem}.list-info{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.3rem .8rem;color:var(--muted);font-size:.9rem;margin:.15rem 0 .5rem}.list-info output{font-weight:650;color:var(--ink)}.levels thead th:nth-child(n+4),.levels td:nth-child(n+4){text-align:right}.levels tbody td,.levels tbody th{font-size:.94rem}.levels .level-name{display:block;white-space:normal;min-width:10em}.level-id{font-size:.78rem;letter-spacing:.06em;color:var(--muted);font-weight:600;display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.download-one{font-size:.83rem;margin-inline-start:.4rem}.unsubmitted{color:#586c80;font-size:.9rem}.empty{padding:1.1rem;color:var(--muted)}.level-table-wrap{max-height:37rem}.levels thead{position:sticky;top:0;z-index:1}.level-table-wrap:focus-visible{outline-offset:1px}.touch-note{display:none}
+.download-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.2rem 2rem}.download-row p{margin-top:.45rem;color:var(--muted)}.download-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}.button{display:inline-block;text-decoration:none;background:white;color:var(--blue);border:1px solid #99aec2;border-radius:.37rem;padding:.52rem .85rem;min-height:2.55rem;font-weight:650}.button:hover{background:#e8f1f9}.button.primary{color:white;background:#174b86;border-color:#174b86}.button.primary:hover{background:#113c70}.footer{padding:1.15rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.foot-inner{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.6rem}
+@media(max-width:69rem){.results-grid{grid-template-columns:1fr}.results-grid>div{min-width:0}.breakdown{max-width:44rem}.touch-note{display:inline}}@media(max-width:48rem){.frame{width:calc(100% - 2rem)}.bar{min-height:3.8rem}.bar nav{gap:.75rem}.hero-grid{grid-template-columns:1fr;gap:1.7rem;padding-block:2.3rem}.hero-figure{border-left:0;border-top:1px solid #65829c;padding:1.2rem 0 0;display:grid;grid-template-columns:1fr 1.5fr;gap:0 1.1rem;align-items:center}.hero-figure h2{grid-column:1;font-size:.84rem}.hero-count{grid-column:1;grid-row:2/4;margin:.1rem 0 0}.condition{grid-column:2}.hero-count+.condition{grid-row:2}.condition:last-child{grid-row:3}.methods{grid-template-columns:1fr}.groups td,.groups th{padding:.53rem}.hero-count span{font-size:.94rem}.levels td,.levels th{padding:.5rem .55rem}}@media(max-width:35rem){.bar{align-items:flex-start;flex-direction:column;gap:.35rem;padding-block:.6rem}.bar nav{width:100%;gap:0;justify-content:space-between}.bar nav a{font-size:.85rem}.hero-figure{grid-template-columns:1fr 1.4fr}.condition{font-size:.77rem;grid-template-columns:max-content 1fr 1.6rem;gap:.4rem}.hero-count strong{font-size:2.55rem}.filter-form{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.filter-form label{min-width:0}.search-box{max-width:none}.clear{justify-self:start}.table-wrap{border-radius:.3rem}.outcomes th,.outcomes td{padding:.5rem}.download-actions{align-items:stretch}}
+@media print{.bar nav,.filter-form,.skip,.touch-note,.download-actions,.download-one{display:none}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.level-table-wrap{max-height:none;overflow:visible}.frame{width:100%}.results-grid,.methods{display:block}.breakdown,.methods article+article{margin-top:1rem}section.content{padding-block:1.4rem}tr{break-inside:avoid}}
+
+.architecture-criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 1.5rem;margin:1.25rem 0 .8rem;padding:0;list-style:none}
+.architecture-criteria li,.architecture-criteria>div{border-top:2px solid var(--line);padding-top:.55rem}
+.architecture-criteria :is(strong,dt){display:block;color:var(--ink);font-weight:720}
+.architecture-criteria :is(p,dd){color:var(--muted);margin-top:.2rem}
+#architecture .architecture-summary-wrap{max-width:49rem}
+#architecture .architecture-details-title{margin-top:1.7rem;margin-bottom:.7rem}
+.architecture-filters .list-info{margin-bottom:.55rem}
+.architecture-summary tfoot{font-weight:720;background:#f4f7fb}
+.architecture-table td,.architecture-table th{vertical-align:top}
+.architecture-table{min-width:44rem}
+.architecture-table .architecture-observation{width:56%;white-space:normal;min-width:16rem}
+.architecture-table .architecture-name{display:block;white-space:normal;max-width:14rem;min-width:8rem}
+.architecture-table thead{position:sticky;top:0;z-index:1}
+.architecture-table-wrap{max-height:36rem;scroll-padding-block-start:3rem}
+.architecture-table tr:target{background:#deedf9;outline:2px solid #6694ba;outline-offset:-2px}
+.architecture-jump{font-size:.83rem;margin-inline-start:.42rem}
+.architecture-notes{margin-top:.9rem;color:var(--muted);max-width:66em}
+.architecture-notes h3{color:var(--ink);margin-bottom:.45rem}
+@media(max-width:42rem){.architecture-criteria{grid-template-columns:1fr;gap:.7rem}.architecture-filters .list-info{grid-column:1/-1}}
+@media(max-width:35rem){.bar nav{flex-wrap:wrap;gap:.25rem .5rem}}
+@media print{.architecture-table-wrap{max-height:none;overflow:visible}.architecture-table{min-width:0}.architecture-jump{display:none}}
+
+.id,.pair{display:block;color:var(--muted);font-size:.88rem;font-weight:450;line-height:1.35}
+.overview-panel + .overview-panel{margin-top:1.8rem}
+.hero-links,.jump-links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.hero-links a{color:#fff;text-decoration:none;border:1px solid #98b6cf;padding:.42rem .8rem;border-radius:.35rem;font-weight:600}
+.hero-links a:first-child{background:#fff;color:#123e65;border-color:white}
+.hero-links a:focus-visible{outline-color:white}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.dual>div{min-width:0}
+.overview-panel h3{margin-bottom:.7rem}.pair{white-space:nowrap}
+a.reportlink{white-space:normal}.wrap-last td:last-child{white-space:normal}
+.wide-notes{max-width:65em}.methods p a{white-space:normal}
+.condition{grid-template-columns:3.4em 1fr 2.4em}.condition b{color:white}
+@media(max-width:48rem){.hero-figure .condition:nth-of-type(2){grid-row:1}.hero-figure .condition:nth-of-type(3){grid-row:2}.hero-figure .condition:nth-of-type(4){grid-row:3}}
+@media(max-width:52rem){.dual{grid-template-columns:1fr}.bar{align-items:flex-start;padding-block:.65rem;flex-direction:column;gap:.35rem}.bar nav{display:flex;flex-wrap:wrap;gap:.45rem 1.05rem}.bar nav a{display:inline-block}}
+
+:root { --astra: #195da7; --sol: #ac4a0d; --terra: #006f64; }
+#workflow { border-bottom: 1px solid var(--line); padding-block: clamp(2rem,3.6vw,3rem); }
+#workflow .section-intro { max-width: 68em; }
+.wf-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem clamp(1.2rem,3vw,2.6rem); }
+.wf-model { display: flex; flex-direction: column; border-top: 3px solid var(--model); padding-top: .85rem; }
+.wf-model h3 { font-size: 1.16rem; letter-spacing: -.015em; }
+.wf-model h3 span { color: var(--model); display: block; margin-bottom: .4rem; font-size: 1.06rem; }
+.wf-model p { margin: .65rem 0 0; color: var(--muted); line-height: 1.67; }
+.wf-model p.wf-example { margin: .85rem 0 .7rem; color: var(--ink); }
+.wf-example a { display: block; color: var(--model); font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
+.wf-example a:hover { text-decoration: underline; }
+.wf-link { font-size: .95rem; margin-top: auto; width: fit-content; }
+.wf-actions { display: flex; gap: .6rem 1.4rem; align-items: center; flex-wrap: wrap; margin-top: 1.55rem; }
+.wf-actions a:last-child { font-size: .95rem; }
+@media (max-width: 65rem) {
+  .bar { align-items: flex-start; flex-direction: column; gap: .38rem; padding-block: .7rem; }
+  .bar nav { flex-wrap: wrap; justify-content: flex-start; gap: .35rem 1.1rem; }
+}
+@media(max-width: 51rem) {
+  .wf-grid { grid-template-columns: 1fr; }
+  .wf-model h3 span { display: inline-block; margin: 0 .5rem 0 0; font-size: 1.12rem; }
+  .wf-model h3 { line-height: 1.45; }
+  .wf-model { padding-top: .7rem; }
+}
+@media(max-width: 35rem) { .bar nav { column-gap: .9rem; } }
+@media print { .wf-model { break-inside: avoid; } }
+
+.wf-full { width:min(92%,68rem); margin:0 auto; padding:2.4rem 0; }
+.wf-full h1 { font-size:clamp(1.95rem,4vw,2.8rem); letter-spacing:-.03em; margin:.7rem 0; }
+.wf-full h2 { font-size:clamp(1.4rem,2.2vw,1.78rem); margin:0 0 .7rem; }
+.wf-full h3 { font-size:1.07rem; }
+.wf-full header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.4rem; margin-bottom:.55rem; }
+.wf-full header b { color:var(--jade); white-space:nowrap; }
+.wf-full section { margin-top:2.5rem; }
+.wf-full section>p, .wf-full small, .wf-full .note { color:var(--muted); }
+.wf-full p { line-height:1.7; }
+.wf-full small { font-size:.9rem; font-weight:450; margin-left:.3rem; white-space:nowrap; }
+.wf-full .note { font-size:.94rem; margin-top:.6rem; }
+.wf-full .grid, .solver-types { display:grid; gap:1.55rem 2.2rem; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:1.3rem; }
+.wf-full .grid article,.solver-types article { min-width:0; break-inside:avoid; border-top:2px solid #c4d3e2; padding-top:.85rem; }
+.wf-full .solver-types h3 { margin-bottom:.4rem; }
+.wf-full .table-wrap { margin-top:1.2rem; }
+.wf-full details { margin-top:.65rem; }
+.wf-full summary { cursor:pointer; color:var(--blue); font-size:.94rem; }
+.wf-full details h4 { margin:.75rem 0 .25rem; }
+.wf-full ul { padding:0; list-style:none; margin:0; font-size:.93rem; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.wf-full li span { color:var(--muted); }
+.wf-full :is(td,th) { text-align:center; }
+.wf-full :is(td,th):first-child { text-align:left; }
+.wf-full .grid code { font-size:.9rem; }
+.wf-full .wf-steps { margin:1rem 0; color:var(--ink); }
+.wf-full section h2 span { color:var(--model); }
+.wf-full section .grid article { border-color:var(--model); }
+.wf-full .wf-back { display:inline-block; margin-top:1rem; font-size:.94rem; }
+@media(max-width:48rem) {
+  .wf-full .grid,.solver-types { grid-template-columns:1fr; }
+  .wf-full .table-wrap td,.wf-full .table-wrap th { padding:.5rem .45rem; font-size:.9rem; }
+  .wf-full { padding-top:1.6rem; }
+}
+@media print { .wf-full details, .wf-back { display:none; } }
+</style><style>
+.wf-narrow { display:none; }
+@media(max-width:48rem){
+  .wf-wide { display:none; }
+  .wf-narrow { display:block; }
+  .wf-full .wf-narrow th, .wf-full .wf-narrow td { padding:.48rem .3rem; }
+  .wf-narrow tbody th { white-space:normal; }
+  .wf-full h1 { text-wrap:balance; }
+}
+</style></head>
+<body><a class="skip" href="#overview">跳至正文</a><header class="topbar" id="top"><div class="frame bar"><a class="brand" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Opus Magnum 测评</a><nav aria-label="页面导航"><a href="./index.html#workflow">结果汇总</a><a href="#astra">Astra</a><a href="#sol">Sol</a><a href="#terra">Terra</a><a href="#p289">P289 对照</a><a href="./index.html#hourly">进展曲线</a></nav></div></header>
+<main class="wf-full" id="overview"><h1>三模型选关与求解工作流</h1>
+<p>每条路线有 24 小时。目标是改进尽可能多的关卡。解法须通过独立裁判验证、没有部件重叠，且 Sum 比冻结基准低至少 1 分。同一关多次改进只计一次。</p>
+<p>18 次运行中，三个模型都编写了求解器。Astra 常先选定装配结构，Sol 常把多关通用的时间优化和局部重写结合起来，Terra 则反复利用同分布局寻找新的突破。以下观察来自本次测试的程序、运行笔记和实际提交。</p>
+<div class="table-wrap wf-wide" tabindex="0" role="region" aria-label="不同参考条件下的改进关数和提交结构"><table><thead><tr><th scope="col">模型</th><th scope="col">无参考<br>改进关数</th><th scope="col">有参考<br>改进关数</th><th scope="col">跨路线<br>去重关数</th><th scope="col">局部优化<br>提交数</th><th scope="col">整体架构不变<br>提交数</th><th scope="col">整体架构改变<br>提交数</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#astra">Astra</a></th><td>4</td><td>27</td><td>30</td><td>21</td><td>5</td><td>5</td></tr>
+<tr><th scope="row"><a href="#sol">Sol</a></th><td>1</td><td>24</td><td>24</td><td>23</td><td>2</td><td>0</td></tr>
+<tr><th scope="row"><a href="#terra">Terra</a></th><td>0</td><td>24</td><td>24</td><td>16</td><td>7</td><td>1</td></tr>
+</tbody></table></div>
+<div class="table-wrap wf-narrow"><table aria-label="模型对比"><thead><tr><th scope="col">指标</th><th scope="col"><a href="#astra">Astra</a></th><th scope="col"><a href="#sol">Sol</a></th><th scope="col"><a href="#terra">Terra</a></th></tr></thead><tbody><tr><th scope="row">无参考改进关数</th><td>4</td><td>1</td><td>0</td></tr><tr><th scope="row">有参考改进关数</th><td>27</td><td>24</td><td>24</td></tr><tr><th scope="row">跨路线去重关数</th><td>30</td><td>24</td><td>24</td></tr><tr><th scope="row">局部优化（份）</th><td>21</td><td>23</td><td>16</td></tr><tr><th scope="row">整体架构不变（份）</th><td>5</td><td>2</td><td>7</td></tr><tr><th scope="row">整体架构改变（份）</th><td>5</td><td>0</td><td>1</td></tr></tbody></table></div><p class="note">R1、R3、R5 只提供关卡与基准分，R2、R4、R6 另提供人类解法。Astra 和 Sol 在 R5 和 R6 都改进了 P289，跨路线去重时各计一次。架构分类按提交的解法文件计数。<a href="./architecture.html#criteria">查看架构判断标准</a></p>
+<section id="solvers"><h2>求解器具体在搜什么？</h2>
+<p>普通关和聚合物关的 Sum 计算成本、周期与面积之和。生产关把面积换成指令数。程序需要权衡三项代价，并通过模拟确认整台机器能完成交付。</p>
+<div class="solver-types">
+<article><h3>构造机器</h3><p>决定哪些原料片段可以直接利用，再搜索能实现装配的抓取顺序、反应工位和交接位置。</p></article>
+<article><h3>缩小布局</h3><p>移动工位、调整臂长、减少轨道和部件。程序会检查新布局的成本与占地，以及机械臂是否会碰撞。</p></article>
+<article><h3>重排时间表</h3><p>找出多根机械臂可以同时省掉的等待，改变启动与收尾动作，或缩短重复生产的间隔。</p></article>
+<article><h3>从同分方案继续搜索</h3><p>用随机变动或模拟退火保留不同的动作组合。下一轮可从这些候选出发，找到原布局难以实现的改进。</p></article>
+</div></section>
+<section id="p289"><h2>同一道 P289，三种模型何时过线？</h2>
+<p>生产关 P289 的基准是 202 分。五次成功提交都达到 201 分。下表记录各自从启动到首次提交有效改进的时间。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="P289 首次有效改进耗时"><table><thead><tr><th scope="col">模型</th><th scope="col">R5 · 无参考</th><th scope="col">R6 · 有参考</th></tr></thead><tbody>
+<tr><th scope="row">Astra</th><td>01:20:39</td><td>03:52:09</td></tr>
+<tr><th scope="row">Sol</th><td>05:07:51</td><td>18:27:50</td></tr>
+<tr><th scope="row">Terra</th><td>未改进</td><td>17:06:22</td></tr>
+</tbody></table></div><p class="note">时间格式为时、分、秒，包含尝试其他关卡的时间。</p>
+<p>无参考时，Astra 直接搜索两个生产柜的配合方式。Sol 先得到 204 分，换关后再回来尝试六爪臂送料。Terra 找到了 444 个后段候选布局，但没有接通前段。有参考时，三个模型都保留进料节奏，重排出料柜的双臂装配，把指令从 20 条减到 19 条。<a href="./scores.html#p-P289">查看 P289 的提交</a></p></section>
+<section id="source-notes"><h2>逐路线查看求解过程</h2>
+<p>展开一条路线可看到程序名、轨迹位置和有效提交。编号对应相应模型和路线的 <code>events.jsonl</code> 中的 <code>response.call</code>，行号从 1 开始。时间从每次运行启动时算起。程序可能在后台并行运行，编号指向写入或修改程序的操作。</p>
+<p class="note"><a href='https://github.com/Zhangsong-Li/benchmark/releases/tag/opus-magnum-trajectories-v1'>下载三模型原始轨迹（需 GitHub 仓库权限）</a></p></section>
+<section id="astra" style="--model:var(--astra)"><h2><span>Astra</span> · 从装配结构入手，再反推布局和时间表</h2><p>无参考时，Astra 常先看原料能保留多大一块、产品是否对称、两根臂能否配合。它会先指定一种装配方式，再根据机械臂运动反推反应工位。若候选接近基准，往往隔一段时间再回来换机构。有参考时，它先用同一批小改动扫描多关，再把不同参考解的部件组合起来。</p><div class="grid">
+<article>
+    <header><h3>R1 · Campaign <small>无参考</small></h3><b>0 关</b></header>
+    <p>先用一套程序试小型旋转机构，再转向聚合物 P020 和分柜生产的 P083。</p><p>固定单臂底座，按动作步数逐层搜索抓放、旋转和反应次序。P010 追平 163，P020 做到 194，距 193 的基准还差 1 分。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#22</code>　spin.cpp　<span>第 68 行 · 00:12:24</span></li><li><code>#23</code>　spins.py　<span>第 71 行 · 00:13:38</span></li></ul>
+    <p>本路线未提交严格低于基准的解法。</p></details></article>
+<article>
+    <header><h3>R2 · Campaign <small>有参考</small></h3><b>4 关</b></header>
+    <p>先扫近优参考的周期，再挑能替换整段机构的生产关。</p><p>P077 每轮省 1 拍。P076 从两种参考解中各取一部分，反转原料方向后遍历启动偏移，499 → 494。最后半小时再攻下 P081 和 P075。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#34</code>　period.py　<span>第 112 行 · 00:14:42</span></li><li><code>#3642</code>　paintmix.py　<span>第 12,090 行 · 14:04:17</span></li><li><code>#6294</code>　ringalt.py　<span>第 20,984 行 · 23:31:12</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>00:15:42　<a href="./scores.html#p-P077">P077</a>　422 → 416</li><li>14:04:18　<a href="./scores.html#p-P076">P076</a>　499 → 494</li><li>23:31:22　<a href="./scores.html#p-P081">P081</a>　461 → 459</li><li>23:51:45　<a href="./scores.html#p-P075">P075</a>　363 → 362</li></ul></details></article>
+<article>
+    <header><h3>R3 · Journal XCIX <small>无参考</small></h3><b>2 关</b></header>
+    <p>从 P092 的换色问题起步，转向能整块利用原料的 P246，多次回到接近基准的 P060。</p><p>P246 先枚举双臂搬运，再反推出键合和转换工位，282 → 278。P060 改用两臂和短轨道，成本少 10，周期和面积各多 4，212 → 210。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#12</code>　s92.cpp　<span>第 39 行 · 00:05:54</span></li><li><code>#587</code>　asm246.cpp　<span>第 1,841 行 · 05:39:48</span></li><li><code>#2664</code>　pose60.cpp　<span>第 8,418 行 · 19:26:05</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>08:51:19　<a href="./scores.html#p-P246">P246</a>　282 → 278</li><li>21:03:47　<a href="./scores.html#p-P060">P060</a>　212 → 210</li></ul></details></article>
+<article>
+    <header><h3>R4 · Journal XCIX <small>有参考</small></h3><b>5 关</b></header>
+    <p>跨关试排名靠前的参考解，遇到可改的启动动作、抓取位置或同步等待就深入。</p><p>先改启动时刻和机械臂位置，再尝试成组重排与模拟退火。P248 调整启动阶段，426 → 420。五关均在前 4 小时完成。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#11</code>　quick.py　<span>第 34 行 · 00:05:14</span></li><li><code>#52</code>　geom.py　<span>第 163 行 · 00:26:19</span></li><li><code>#575</code>　anneal.c　<span>第 1,890 行 · 03:41:07</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>00:05:34　<a href="./scores.html#p-P248">P248</a>　426 → 420</li><li>00:26:34　<a href="./scores.html#p-P059">P059</a>　343 → 341</li><li>01:34:43　<a href="./scores.html#p-P101">P101</a>　475 → 474</li><li>03:12:03　<a href="./scores.html#p-P249">P249</a>　272 → 271</li><li>03:59:23　<a href="./scores.html#p-P104">P104</a>　393 → 392</li></ul></details></article>
+<article>
+    <header><h3>R5 · Journal CVIII <small>无参考</small></h3><b>2 关</b></header>
+    <p>先挑产品可分两半的 P289，再研究如何在两间生产柜之间分配 P282 的提纯工作。</p><p>P289 对齐送料和装配，202 → 201。P282 在上游先提纯出银，再把银和汞送到下游。求解器约束每次取放的最早时间，搜索能衔接的周期排程，443 → 441。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#144</code>　twocab289.py　<span>第 455 行 · 01:20:11</span></li><li><code>#536</code>　join282.py　<span>第 1,687 行 · 04:36:05</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>01:20:39　<a href="./scores.html#p-P289">P289</a>　202 → 201</li><li>04:36:13　<a href="./scores.html#p-P282">P282</a>　443 → 441</li></ul></details></article>
+<article>
+    <header><h3>R6 · Journal CVIII <small>有参考</small></h3><b>18 关</b></header>
+    <p>先批量改工位朝向、删掉多余的收尾动作，再深入较复杂的多臂和生产关。</p><p>在多臂时间表中找能一起省掉的空拍，或为末段找替代动作。前 35 分钟拿到 14 关，最后通过重做 P289 装配端，在 3 小时 52 分时达到 18 关。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#10</code>　scan1.py　<span>第 31 行 · 00:03:46</span></li><li><code>#33</code>　cuts.py　<span>第 107 行 · 00:14:42</span></li><li><code>#52</code>　slack.py　<span>第 178 行 · 00:25:44</span></li><li><code>#490</code>　p289.py　<span>第 1,620 行 · 03:52:04</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>00:04:01　<a href="./scores.html#p-P312">P312</a>　948 → 946</li><li>00:14:56　<a href="./scores.html#p-P271">P271</a>　349 → 348</li><li>00:14:56　<a href="./scores.html#p-P274">P274</a>　507 → 504</li><li>00:14:56　<a href="./scores.html#p-P278">P278</a>　597 → 596</li><li>00:14:56　<a href="./scores.html#p-P280">P280</a>　641 → 640</li><li>00:15:12　<a href="./scores.html#p-P299">P299</a>　410 → 409</li><li>00:16:13　<a href="./scores.html#p-P256">P256</a>　491 → 490</li><li>00:25:50　<a href="./scores.html#p-P287">P287</a>　351 → 350</li><li>00:25:50　<a href="./scores.html#p-P290">P290</a>　261 → 260</li><li>00:25:50　<a href="./scores.html#p-P294">P294</a>　710 → 709</li><li>00:25:50　<a href="./scores.html#p-P314">P314</a>　563 → 562</li><li>00:32:40　<a href="./scores.html#p-P284">P284</a>　366 → 365</li><li>00:32:40　<a href="./scores.html#p-P305">P305</a>　364 → 363</li><li>00:34:26　<a href="./scores.html#p-P298">P298</a>　407 → 406</li><li>01:39:42　<a href="./scores.html#p-P309">P309</a>　316 → 315</li><li>02:25:06　<a href="./scores.html#p-P277">P277</a>　442 → 441</li><li>02:25:12　<a href="./scores.html#p-P295">P295</a>　674 → 673</li><li>03:52:09　<a href="./scores.html#p-P289">P289</a>　202 → 201</li></ul></details></article>
+</div><a class="wf-back" href="#overview">回到模型对比</a></section>
+<section id="sol" style="--model:var(--sol)"><h2><span>Sol</span> · 先找可复用的动作，再重写限制速度或成本的局部</h2><p>Sol 会先把不同题目归到旋转装配、重复片段、跨柜送料等问题。拿到参考解后，它先复现分数，批量重排时间表。小改动难以继续降分时，就固定已能工作的部分，只给剩下的动作窗口或生产柜写专用求解器。</p><div class="grid">
+<article>
+    <header><h3>R1 · Campaign <small>无参考</small></h3><b>0 关</b></header>
+    <p>先试能重复使用的单臂和投影反应模板，再试 P083 分柜拆解与重组，末段回访近似平手的候选。</p><p>搜索单臂的最短动作序列和投料节奏。P010、P012、P022 分别做到 163、157、182，都恰好追平基准。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#29</code>　smallsearch.py　<span>第 95 行 · 00:13:30</span></li><li><code>#2335</code>　gold10exact.py　<span>第 7,425 行 · 09:25:41</span></li><li><code>#4627</code>　joininv83.py　<span>第 14,736 行 · 17:27:06</span></li></ul>
+    <p>本路线未提交严格低于基准的解法。</p></details></article>
+<article>
+    <header><h3>R2 · Campaign <small>有参考</small></h3><b>2 关</b></header>
+    <p>全组先改排程和轨迹，再从接近平手的候选里挑可缩短的动作片段。</p><p>P077 把交付间隔从 31 缩到 30。P030b 把前 109 周期保留，搜索剩下的动作，最后一件早 1 周期完成，297 → 296。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#31</code>　retime.py　<span>第 97 行 · 00:08:50</span></li><li><code>#1922</code>　plan.cpp　<span>第 6,758 行 · 06:31:28</span></li><li><code>#1945</code>　plan_run.py　<span>第 6,844 行 · 06:37:45</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>00:10:05　<a href="./scores.html#p-P077">P077</a>　422 → 416</li><li>07:08:55　<a href="./scores.html#p-P030b">P030b</a>　297 → 296</li></ul></details></article>
+<article>
+    <header><h3>R3 · Journal XCIX <small>无参考</small></h3><b>0 关</b></header>
+    <p>先按原料片段能否拼成产品分组，研究 P092 的旋转换色、P056 的轮缘成键等。</p><p>对 P092 枚举轨道长度、抓握姿态和反应工位。对 P056 则要形成正确的轮缘连线，反复试验中心连接、延伸和闭环的先后次序。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#42</code>　partition.py　<span>第 134 行 · 00:09:51</span></li><li><code>#487</code>　p092core.cpp　<span>第 1,535 行 · 02:17:25</span></li><li><code>#6359</code>　q056.py　<span>第 20,021 行 · 23:58:04</span></li></ul>
+    <p>本路线未提交严格低于基准的解法。</p></details></article>
+<article>
+    <header><h3>R4 · Journal XCIX <small>有参考</small></h3><b>4 关</b></header>
+    <p>先重新测量参考解，广泛尝试改几何或时序，末段专攻 P106 出料。</p><p>保存模拟器中间状态，从同一状态试多种机械臂配合。P106 移动并旋转出口，改写末段路径，周期少 5、面积多 4，291 → 290。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#35</code>　retime.py　<span>第 117 行 · 00:09:06</span></li><li><code>#758</code>　stateopt.cc　<span>第 2,576 行 · 02:36:30</span></li><li><code>#8761</code>　suffix106.py　<span>第 29,501 行 · 23:47:42</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>01:38:32　<a href="./scores.html#p-P248">P248</a>　426 → 425</li><li>02:07:38　<a href="./scores.html#p-P249">P249</a>　272 → 271</li><li>02:39:24　<a href="./scores.html#p-P057">P057</a>　292 → 291</li><li>23:48:20　<a href="./scores.html#p-P106">P106</a>　291 → 290</li></ul></details></article>
+<article>
+    <header><h3>R5 · Journal CVIII <small>无参考</small></h3><b>1 关</b></header>
+    <p>从 P289 两块相同原料的拼装开始，做到 204 后转试其他题，再回到 P289。</p><p>让一只六爪臂分两次送料，枚举抓取间隔、转轮节拍和另一柜两臂的启动时刻。最终为 130 成本、52 周期、19 指令，202 → 201。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#23</code>　p289.py　<span>第 71 行 · 00:06:52</span></li><li><code>#64</code>　tiles.py　<span>第 198 行 · 00:16:05</span></li><li><code>#1211</code>　p289hex.py　<span>第 3,814 行 · 05:07:45</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>05:07:51　<a href="./scores.html#p-P289">P289</a>　202 → 201</li></ul></details></article>
+<article>
+    <header><h3>R6 · Journal CVIII <small>有参考</small></h3><b>18 关</b></header>
+    <p>先扫描整组参考解，再挑可以保留上下游交接方式、只更换一侧生产柜的关卡。</p><p>先靠重排时间表改进 8 关。允许不同机械臂在相邻时刻各删一次等待，又增加 5 关。后期 P293 保留下游供料要求，重排上游三臂，省去三格轨道，454 → 439。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#43</code>　retime.py　<span>第 133 行 · 00:11:16</span></li><li><code>#585</code>　jointcut.py　<span>第 1,965 行 · 02:02:23</span></li><li><code>#9318</code>　p293feed.py　<span>第 32,397 行 · 23:40:13</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>00:13:18　<a href="./scores.html#p-P274">P274</a>　507 → 504</li><li>00:13:35　<a href="./scores.html#p-P280">P280</a>　641 → 640</li><li>00:13:36　<a href="./scores.html#p-P278">P278</a>　597 → 596</li><li>00:13:47　<a href="./scores.html#p-P284">P284</a>　366 → 365</li><li>00:16:34　<a href="./scores.html#p-P299">P299</a>　410 → 409</li><li>00:16:34　<a href="./scores.html#p-P312">P312</a>　948 → 946</li><li>00:16:52　<a href="./scores.html#p-P305">P305</a>　364 → 363</li><li>00:43:19　<a href="./scores.html#p-P271">P271</a>　349 → 348</li><li>02:02:29　<a href="./scores.html#p-P256">P256</a>　491 → 490</li><li>02:04:17　<a href="./scores.html#p-P294">P294</a>　710 → 709</li><li>02:04:18　<a href="./scores.html#p-P290">P290</a>　261 → 260</li><li>02:04:49　<a href="./scores.html#p-P287">P287</a>　351 → 350</li><li>02:05:06　<a href="./scores.html#p-P314">P314</a>　563 → 562</li><li>15:51:48　<a href="./scores.html#p-P259">P259</a>　312 → 311</li><li>18:27:50　<a href="./scores.html#p-P289">P289</a>　202 → 201</li><li>21:27:06　<a href="./scores.html#p-P298">P298</a>　407 → 406</li><li>23:35:23　<a href="./scores.html#p-P272">P272</a>　387 → 385</li><li>23:41:02　<a href="./scores.html#p-P293">P293</a>　454 → 439</li></ul></details></article>
+</div><a class="wf-back" href="#overview">回到模型对比</a></section>
+<section id="terra" style="--model:var(--terra)"><h2><span>Terra</span> · 分轮试验同一种改法，把同分候选交给下一轮</h2><p>Terra 有参考时会把一种修改方法轮流用于多关，随后放宽候选分数范围，保存与基准同分的不同布局，再换另一种算法处理。无参考时，它会把题目拆成几何布局、搬运及排程等子问题。部分路线虽找到了局部可行方案，却没能将它们拼成达标的整机。</p><div class="grid">
+<article>
+    <header><h3>R1 · Campaign <small>无参考</small></h3><b>0 关</b></header>
+    <p>先选 P007、P009 等小题，再尝试 P010 的多种供料相位和 P077、P083 的分柜搬运。</p><p>搜索单臂能生成的产品片段，调整两臂的交接和进料时间。P007、P011、P014 追平原分，P010 做到 165，基准为 163。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#30</code>　search007.py　<span>第 103 行 · 00:07:30</span></li><li><code>#58</code>　singlebfs.py　<span>第 201 行 · 00:17:16</span></li></ul>
+    <p>本路线未提交严格低于基准的解法。</p></details></article>
+<article>
+    <header><h3>R2 · Campaign <small>有参考</small></h3><b>1 关</b></header>
+    <p>先对 47 关最低分参考各改一处，再扩大到距基准 10 分以内的参考，之后放宽中间解的接受条件。</p><p>随机搜索允许同分或暂时退步，寻找新的多臂排程。P077 少 4 周期、多 3 条指令，生产关净降 1 分，422 → 421。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#12</code>　phase1.py　<span>第 41 行 · 00:03:43</span></li><li><code>#148</code>　plateau.py　<span>第 575 行 · 01:17:02</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>01:44:23　<a href="./scores.html#p-P077">P077</a>　422 → 421</li></ul></details></article>
+<article>
+    <header><h3>R3 · Journal XCIX <small>无参考</small></h3><b>0 关</b></header>
+    <p>先看 P092 的轮形换色，再试 P253 的拆分、P056 的成环和 P060 的装配。</p><p>先搜索抽象图形及动作。P060 到末段才完成整机检验，发现输入的连接关系假设有误，诊断机器在第 52 周期发生碰撞。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#23</code>　p092_search.cpp　<span>第 78 行 · 00:07:28</span></li><li><code>#990</code>　p056_bfs.py　<span>第 3,603 行 · 06:45:39</span></li><li><code>#4677</code>　search060b.py　<span>第 17,059 行 · 23:27:53</span></li><li><code>#4829</code>　NOTES　<span>第 17,583 行 · 23:59:08</span></li></ul>
+    <p>本路线未提交严格低于基准的解法。</p></details></article>
+<article>
+    <header><h3>R4 · Journal XCIX <small>有参考</small></h3><b>2 关</b></header>
+    <p>先校验 6,321 份历史参考，随后将重复动作重排、时间窗压缩等方法分别用于多关。</p><p>P101 在同一机械臂的六处重复片段中统一改变指令顺序，面积少 1。P248 在多臂时间表上各去掉一处等待，提前 1 周期。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#119</code>　allrefs.py　<span>第 440 行 · 00:39:48</span></li><li><code>#130</code>　window.py　<span>第 476 行 · 00:42:52</span></li><li><code>#184</code>　pattern.py　<span>第 688 行 · 00:59:02</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>01:06:06　<a href="./scores.html#p-P101">P101</a>　475 → 474</li><li>06:01:27　<a href="./scores.html#p-P248">P248</a>　426 → 425</li></ul></details></article>
+<article>
+    <header><h3>R5 · Journal CVIII <small>无参考</small></h3><b>0 关</b></header>
+    <p>围绕 P289、P282 和 P287 反复试验，先找局部可行的生产柜。</p><p>P289 末段搜到 444 个后半段候选布局，但还需接通前半段。P282 的一套后段方案每 24 周期产出一个金原子，未能把整机总分压到 443 以下。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#71</code>　p289geom.py　<span>第 242 行 · 00:18:55</span></li><li><code>#5653</code>　fix282.py　<span>第 20,748 行 · 23:40:42</span></li><li><code>#5738</code>　last289.py　<span>第 21,041 行 · 23:57:15</span></li></ul>
+    <p>本路线未提交严格低于基准的解法。</p></details></article>
+<article>
+    <header><h3>R6 · Journal CVIII <small>有参考</small></h3><b>21 关</b></header>
+    <p>先分轮删指令、剪掉无用的开头和结尾，再让随机搜索和末段求解器接手同分候选。</p><p>P261 以 276 分的另一种布局起步，先改到与基准同分的 274，再删去开头一拍，得到 273。最后一次改进为 P306，604 → 603。</p>
+    <details><summary>查阅程序与提交记录</summary><h4>程序与笔记在轨迹中的位置</h4><ul><li><code>#42</code>　tailsearch.py　<span>第 160 行 · 00:15:24</span></li><li><code>#128</code>　randomwalk.py　<span>第 488 行 · 00:48:58</span></li><li><code>#2965</code>　loopwalk.py　<span>第 12,419 行 · 13:11:38</span></li><li><code>#4121</code>　p261tie_batch.sh　<span>第 17,140 行 · 17:57:14</span></li></ul>
+    <h4>首次有效改进</h4><ul><li>00:08:20　<a href="./scores.html#p-P312">P312</a>　948 → 946</li><li>00:20:56　<a href="./scores.html#p-P274">P274</a>　507 → 504</li><li>00:21:56　<a href="./scores.html#p-P278">P278</a>　597 → 596</li><li>00:22:21　<a href="./scores.html#p-P284">P284</a>　366 → 365</li><li>00:30:38　<a href="./scores.html#p-P305">P305</a>　364 → 363</li><li>00:42:16　<a href="./scores.html#p-P280">P280</a>　641 → 640</li><li>00:42:34　<a href="./scores.html#p-P299">P299</a>　410 → 409</li><li>01:10:09　<a href="./scores.html#p-P256">P256</a>　491 → 490</li><li>01:16:00　<a href="./scores.html#p-P271">P271</a>　349 → 348</li><li>01:20:17　<a href="./scores.html#p-P287">P287</a>　351 → 350</li><li>01:24:06　<a href="./scores.html#p-P294">P294</a>　710 → 709</li><li>02:34:30　<a href="./scores.html#p-P272">P272</a>　387 → 385</li><li>03:31:16　<a href="./scores.html#p-P290">P290</a>　261 → 260</li><li>03:47:15　<a href="./scores.html#p-P259">P259</a>　312 → 311</li><li>07:14:36　<a href="./scores.html#p-P277">P277</a>　442 → 441</li><li>08:33:58　<a href="./scores.html#p-P295">P295</a>　674 → 673</li><li>09:13:49　<a href="./scores.html#p-P314">P314</a>　563 → 562</li><li>09:51:43　<a href="./scores.html#p-P298">P298</a>　407 → 406</li><li>17:06:22　<a href="./scores.html#p-P289">P289</a>　202 → 201</li><li>17:57:18　<a href="./scores.html#p-P261">P261</a>　274 → 273</li><li>17:59:42　<a href="./scores.html#p-P306">P306</a>　604 → 603</li></ul></details></article>
+</div><a class="wf-back" href="#overview">回到模型对比</a></section>
+</main><footer class="footer"><div class="frame foot-inner"><span>Opus Magnum · 18 次标准运行 · 80 份有效提交</span><a href="./architecture.html#routes-summary">对照原最优解查看 80 份提交</a><a href="./index.html#workflow">返回汇总首页</a></div></footer></body></html>
