@@ -1,0 +1,1139 @@
+% Standalone manuscript. Run pdfLaTeX twice, or compile with Tectonic.
+\documentclass[11pt]{article}
+\ifdefined\XeTeXversion\else
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{graphicx,xcolor,enumitem,microtype,booktabs,needspace}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=red!60!black,urlcolor=blue!60!black,bookmarksnumbered=true]{hyperref}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{itemsep=3pt,topsep=5pt}
+\setlist[itemize]{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+
+\DeclareMathOperator{\Cov}{Cov}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}%
+}
+\DeclareMathSizes{10}{10}{8}{6}
+
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\mathsf{TV}}
+\newcommand{\ER}{Erd\H{o}s-R\'enyi\, }
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\KL}{\mathsf{KL}}
+\newcommand{\Poi}{\mathsf{Pois}}
+\newcommand{\Ber}{\mathsf{Ber}}
+\newcommand{\op}{\mathsf{op}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Qb}{\overline\Phi}
+\newcommand{\tri}{\mathsf T}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\hypersetup{ pdftitle={Sharp Detection Threshold and Critical Window for Sparse Random Geometric Graphs}, pdfsubject={random geometric graphs, triangles counts} }
+\title{Sharp Detection Threshold and Critical Window for Sparse Random Geometric Graphs}
+% Add authors and affiliations here.
+\usepackage{authblk}
+\author[1]{Zhangsong Li}
+\affil[1]{School of Mathematical Sciences, Peking University}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the random geometric graph formed by connecting $n$ independent uniform points on $\mathbb S^{d-1}$ whenever their inner product exceeds a threshold chosen to give edge density $p$. We establish the conjectured dimensionality threshold for indistinguishability from the \ER graph $G(n,p)$ throughout the entire sparse regime $\Omega(1/n) = p =o(1)$. Specifically, for every fixed $\delta>0$, if $\delta/n \le p \to 0$ and $d\gg (np\log(1/p))^3$, then the Kullback-Leibler (KL) divergence between the two distributions vanishes. This completely resolves the folklore conjecture in \cite{BDER16}.
+
+We also determine the optimal test between the two distributions in the critical window $d\asymp (np\log(1/p))^3$, answering a problem in \cite{After42}. We show the following dichotomy based on the average degree $np$:
+\begin{itemize}
+    \item when $np\to\infty$, the likelihood between the two distributions is log-normal, and the optimal test is the signed triangle test;
+    \item when $np\to\lambda$ for some constant $\lambda>0$, the likelihood between the two distributions is log-Poisson, and the optimal test is the triangle test.
+\end{itemize}
+Our proof follows the conditional row expansion and posterior recursion strategy built in \cite{DMSWX26b}. The main new ingredient is a bound on high moments of products of centered cap indicators. It allows us to bound posterior means uniformly in the number of vertices involved.
+
+\medskip
+
+\noindent\textbf{Note.} The main result of this paper is obtained by GPT-6.3 in the persistent mode, prompted by Zhangsong Li without any mathematical input.
+\end{abstract}
+
+\section{Introduction}
+Let $X_1,\ldots,X_n$ be independent uniform points on the unit sphere
+$\Sph^{d-1}$. The random geometric graph $G$ on
+$[n]=\{1,\ldots,n\}$ has edge indicators
+\[
+ A_{ij}=\ind_{\{\ip{X_i}{X_j}\ge\tau\}},\qquad
+ \Prob\{\ip{X_1}{X_2}\ge\tau\}=p .
+\]
+We observe $G$ with the positions hidden. Write $P$ for its law and
+$Q$ for the law of the Erd\H{o}s--R\'enyi graph $G(n,p)$. How large
+must $d$ be for these laws to become indistinguishable?
+
+Throughout, $n\to\infty$, $d=d_n\ge2$ is an integer, and
+\begin{equation}\label{regime}
+ p=p_n\to0,\qquad \lambda=np\ge\lambda_->0,\qquad
+ L=\log(1/p),\qquad d_*=(\lambda L)^3 .
+\end{equation}
+All logarithms are natural. Write $x\ll y$ or $y\gg x$ for $x/y\to0$,
+$x\lesssim y$ for $x=O(y)$, and $x\asymp y$ for comparability up to
+constants. 
+
+Edges in a forest are independent under both laws, by integrating
+out leaves. The first possible dependence is on a triangle. Define
+the ordinary and signed triangle counts
+\[
+ Z=\sum_{i<j<k}A_{ij}A_{ik}A_{jk},\qquad
+ \tri=\sum_{i<j<k}(A_{ij}-p)(A_{ik}-p)(A_{jk}-p),\qquad
+ \mu=\binom n3p^3 .
+\]
+Thus $\E_Q Z=\mu$ and $\E_Q\tri=0$.
+
+\begin{theorem}[Threshold]\label{thm:main}
+Under \eqref{regime},
+\begin{align*}
+ d\gg d_* &\quad\Longrightarrow\quad
+    \KL(P\|Q)\to0,\qquad \TV(P,Q)\to0,\\
+ d\ll d_* &\quad\Longrightarrow\quad \TV(P,Q)\to1 .
+\end{align*}
+In the second case a threshold on $\tri$ achieves vanishing error.
+\end{theorem}
+
+In particular, $1/n\lesssim p=n^{-1+o(1)}$ gives
+$d_*\sim (np)^3(\log n)^3$. This covers both $p\asymp1/n$ and
+arbitrarily slowly growing $np$.
+
+\begin{theorem}[Critical window]\label{thm:window}
+Suppose \eqref{regime} holds and $d/d_*\to a\in(0,\infty)$.
+Write $\ell=\log(\dd P/\dd Q)$ with $\log 0=-\infty$, and let $\Phi$
+be the standard normal distribution function. The errors below
+tend to zero in probability under both laws.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\lambda\to\lambda_0\in(0,\infty)$, put
+$m=\lambda_0^3/6$ and $\vartheta=\sqrt{8/(a\lambda_0^3)}$. Then
+\[
+ \ell=\vartheta Z-m(e^\vartheta-1)+o_{\Prob}(1),\qquad
+ Z\ \Longrightarrow\
+ \begin{cases}
+  \Poi(m)&\text{under }Q,\\
+  \Poi(me^\vartheta)&\text{under }P,
+ \end{cases}
+\]
+and $\TV(P,Q)\to\TV(\Poi(me^\vartheta),\Poi(m))$.
+\item If $\lambda\to\infty$, put $v=4/(3a)$. Then
+\[
+ \ell=\sqrt v\,\frac{\tri}{\sqrt\mu}-\frac v2+o_{\Prob}(1),\qquad
+ \frac{\tri}{\sqrt\mu}\ \Longrightarrow\
+ \begin{cases}
+  N(0,1)&\text{under }Q,\\
+  N(\sqrt v,1)&\text{under }P,
+ \end{cases}
+\]
+and $\TV(P,Q)\to 2\Phi(1/\sqrt{3a})-1$.
+\end{enumerate}
+In either case, choosing $P$ when the displayed approximation to $\ell$
+is positive is asymptotically optimal.
+\end{theorem}
+
+Both distances lie strictly between zero and one. For $d\asymp d_*$,
+all subsequential limits follow by taking further subsequences along
+which $d/d_*$ and $\lambda$ converge, allowing $\lambda\to\infty$.
+
+For example, when $p=\alpha/n$ and $d\sim c(\log n)^3$ with
+$\alpha,c>0$, the two Poisson means are $\alpha^3/6$ and
+$(\alpha^3/6)e^{\sqrt{8/c}}$. In this window one can also approximate
+the entire geometric graph by adding a Poisson number of triangles
+to $G(n,p)$, as we show at the end of the paper.
+
+\paragraph{Previous work}
+Bubeck, Ding, Eldan and R\'acz \cite{BDER16} introduced this problem,
+proved the threshold $d\asymp n^3$ for fixed edge density, and conjectured
+the cubic logarithmic scale at bounded average degree. Following
+\cite{BBN20}, \cite{LMSY22} proved indistinguishability at $p=\alpha/n$ for fixed
+$\alpha\ge1$ and $d=\Omega((\log n)^{36})$. They formulated the general
+threshold as $(nH(p))^3$, where the binary entropy satisfies
+$H(p)\sim p\log(1/p)$. Their Lemma~A.1 states the detection direction.
+We give a proof in Section~\ref{sec:pairs} that addresses a conditioning
+issue for triangles sharing an edge.
+
+\cite{MWX26} developed a posterior approach for smooth
+kernels. For the spherical threshold model, \cite{DMSWX26a} treated $d\ge(1+\delta)n$, and \cite{HMS26} proved the threshold for
+$n^{-1/5}(\log n)^C\le p\le 1/3$ with $C$ sufficiently large.
+Most directly, Du, Mao, Sun, Wu and Xu \cite[Theorem~1]{DMSWX26b}
+proved the impossibility direction for $p\to0$ and $np\ge n^\delta$
+for every fixed $\delta>0$. We remove this polynomial growth condition.
+For fixed $p$, \cite{MW26} recently obtained a Gaussian
+likelihood limit at $d\asymp n^3$.
+
+\paragraph{Proof idea}
+We follow the conditional row expansion and posterior recursion of
+\cite{DMSWX26b}. Write $\sigma$ for uniform probability on the sphere and
+$B_x(z)=p^{-1}\ind_{\{\ip{x}{z}\ge\tau\}}-1$. Given the graph on the
+old vertices, expand the likelihood of a new row in the orthonormal
+Bernoulli basis. Its coefficient at a set $S$ of old vertices is a
+deterministic weight times the posterior mean of
+$\int\prod_{i\in S}B_{X_i}(z)\,\dd\sigma(z)$. The singleton terms vanish.
+For pairs the leading contribution comes from observed edges, which
+complete triangles with the new row.
+
+The proof in \cite[Sections~2--4]{DMSWX26b} uses fixed cutoffs in the
+Bernoulli and spherical harmonic expansions that depend on $\delta$.
+For subpolynomial degrees we need to control products of a growing
+number of centered cap indicators. We expand the joint density of
+spherical projections in a power series. Centering cancels every
+monomial that misses a coordinate, which gives a moment bound for
+these products. This allows a recursion directly on bounded functions
+of the positions. Integrating one argument first supplies the small
+factor that makes the recursion contract even in the critical window.
+There we show that only the pair coefficients contribute to first
+order. The resulting entropy bound is attained by a triangle statistic,
+which identifies the limiting likelihood of the entire graph.
+
+\section{A moment bound for centered cap products}\label{sec:moment}
+In this section suppose $d\ge c_0 L^3$ for a fixed $c_0>0$.
+Constants may depend on $c_0$. We write $C,c>0$ for constants that can
+change from line to line.
+
+Let $\sigma$ denote uniform probability on the sphere, put $u=\sqrt d\,\tau$,
+and write
+\[
+ B(t)=p^{-1}\ind_{\{t\ge u\}}-1,\qquad
+ B_x(z)=B(\sqrt d\,\ip{x}{z}).
+\]
+For a measurable real-valued function $D$ on the sphere with $|D|\le1$, set
+\begin{equation}\label{TkD}
+ T_kD(x_1,\ldots,x_k)
+ =\int D(z)\prod_{i=1}^k B_{x_i}(z)\,\dd\sigma(z),\qquad T_0 1=1 .
+\end{equation}
+We take norms over independent uniform $x_1,\ldots,x_k$. Additional arguments
+of $D$ can always be held fixed. The notation $T_k1$ means $D\equiv1$.
+
+\begin{lemma}[Cap moments]\label{lem:mom}
+Fix $A<\infty$. For each integer $k\ge1$ and each even
+integer $q\ge2$ with $kq\le A d/L^2$,
+\begin{equation}\label{moment}
+     \|T_kD\|_q\ \le\ \left(C_A L\sqrt{\frac{kq}{d}}\right)^{k/2}.
+\end{equation}
+For $T_k1$ with even $k$ the same estimate holds for real $q\ge2$.
+\end{lemma}
+
+\subsection{Removing an arbitrary bounded function}
+The first reduction is exact. For even $q$, Fubini and symmetry give
+\begin{equation}\label{swap}
+ \E_x |T_kD|^q
+ =\E_{z_1,\ldots,z_q}\!\left[\prod_{a=1}^q D(z_a)
+                       \,(T_q1(z_1,\ldots,z_q))^k\right].
+\end{equation}
+Each $x_i$ occurs in precisely $q$ cap factors. Cauchy--Schwarz yields
+\begin{equation}\label{swapbound}
+ \|T_kD\|_q\le\|D\|_2\,\|T_q1\|_{2k}^{\,k/q}.
+\end{equation}
+Consequently it suffices to prove \eqref{moment} for $D=1$, even $k\ge2$,
+and real $q\ge2$, allowing $2A$ in place of $A$. This also treats $k=1$ in
+the original estimate. The reduction is uniform in any auxiliary arguments
+held fixed before applying it.
+
+\subsection{A deterministic estimate from the Gram matrix}
+The scaled coordinate $\sqrt d\,\ip{X}{x}$ for fixed $x$ and uniform $X$
+has density
+\[
+ f(t)=c_{d,1}(1-t^2/d)_+^{(d-3)/2},\qquad
+ c_{d,k}=\frac{\Gamma(d/2)}{(\pi d)^{k/2}\Gamma((d-k)/2)} .
+\]
+Here $x_+=\max(x,0)$. In particular $\int B f=0$. Write $\Qb=1-\Phi$.
+We will use
+\begin{equation}\label{tails}
+ u^2=2L+O(\log L),\qquad p=\big(1+O(1/L)\big)e^{-u^2/2}/(\sqrt{2\pi}\,u).
+\end{equation}
+In fact $f(t)$ is $1+O(L^2/d)$ times the standard normal density for
+$|t|\le5\sqrt L$, by Stirling's formula and expansion of the logarithm.
+The bound $f(t)\le C e^{-t^2/3}$ makes the omitted tail $O(e^{-8L})$.
+Comparing tails at $\sqrt L$ and $2\sqrt L$ first puts $u$ in this interval.
+The normal tail estimate and $L^2/d=O(1/L)$ now prove \eqref{tails}.
+
+Fix $k=2m\ge2$ with $k\le A d/L^2$. Let $M$ be the $k\times k$ Gram matrix
+of the fixed cap centers, $E=M-I_k$, and $\delta=\|E\|_{\op}$.
+We will show that on $\delta\le1/4$,
+\begin{equation}\label{pointwise}
+ |T_k1|\le C^k e^{C kL\delta}
+               \left[L\left(\delta+\sqrt{k/d}\right)\right]^m .
+\end{equation}
+The joint density of $t_i=\sqrt d\,\ip{z}{x_i}$ under $z\sim\sigma$ is
+\begin{equation}\label{density}
+ f_M(t)=\frac{c_{d,k}}{\sqrt{\det M}}
+       \left(1-\frac{t^\top M^{-1}t}{d}\right)_+^{(d-k-2)/2}.
+\end{equation}
+Indeed the first $k$ scaled coordinates in an orthonormal basis have this
+density for $M=I_k$ by the beta law for the squared projection, and the
+general case is the change of variables by $M^{1/2}$.
+Write $N_M=c_{d,k}/(c_{d,1}^k\sqrt{\det M})\le C^k$.
+Here $c_{d,1}\asymp1$, $c_{d,k}\le(2\pi)^{-k/2}$ by the gamma recurrence
+for even $k$, and the eigenvalues of $M$ are at least $3/4$.
+
+\paragraph{An analytic interpolation}
+For fixed $t\in\R^k$, put $T=\|t\|^2$ and $Q_z=t^\top(I_k+zE)^{-1}t$,
+now using $z$ for a complex scalar. Define $J_z(t)$ near $z=0$ by
+\begin{align}
+ \log J_z(t)
+ &=\left(\frac{d}{2z^2}-\frac{k+2}{2}\right)
+          \log(1-z^2 Q_z/d) \notag\\
+ &\quad-\left(\frac{d}{2z^2}-\frac32\right)
+          \sum_{i=1}^k\log(1-z^2 t_i^2/d).\label{interp}
+\end{align}
+We use the power series for $\log(1-w)$ at $w=0$. The singularity at zero
+is removable and $\log J_0=0$ since $Q_0=T$. When the series are valid
+up to $z=1$, \eqref{density} gives $f_M=N_M f^{\otimes k} J_1$.
+
+Write $J_z(t)=\sum_{j\ge0}P_j(t)z^j$ near zero. Each $P_j$ is a polynomial
+of total degree at most $2j$, with $P_0=1$. To see this, every coefficient of
+$Q_z$ is quadratic in $t$. In the first part of \eqref{interp} the term
+with $Q_z^\ell$ has degree $2\ell$ and starts at order $2\ell-2$ or $2\ell$.
+For $\ell\ge2$, $2\ell\le2(2\ell-2)$. For $\ell=1$ the sole possible
+exception is the constant term, which cancels. The same analysis holds
+for the marginal logarithms. Exponentiating preserves the degree bound
+because degrees and orders add under multiplication.
+
+It follows that
+\begin{equation}\label{cancel}
+ \int_{\R^k}\prod_{i=1}^k B(t_i)\,P_j(t) f^{\otimes k}(t)\,\dd t=0
+ \qquad(0\le j<m).
+\end{equation}
+Indeed every monomial then misses at least one coordinate, and that
+coordinate integrates to zero. This identity uses the exact marginal
+density and holds over the entire product space.
+
+\paragraph{A remainder on the entire domain}
+For each $t$, choose the radius
+\begin{equation}\label{radius}
+ r=\left(L\delta+\sqrt{L(k+T)/d}\right)^{-1}.
+\end{equation}
+For $|z|\le r$, we have $|z|\delta\le1/L$ and $|z|^2(k+T)/d\le1/L$.
+Thus $|Q_z-T|\le 2|z|\delta T$ by the Neumann series,
+$|Q_z|\le2T$, and all logarithms in \eqref{interp} are analytic on the disk
+for large $L$. Using $\log(1-w)=-w+O(|w|^2)$ for $|w|\le1/2$ gives
+\begin{equation}\label{logbound}
+ |\log J_z(t)|\le C\left[ |z|\delta T+
+       |z|^2(kT+T^2)/d\right]\le CT/L.
+\end{equation}
+Indeed, the terms multiplied by $d/(2z^2)$ give
+$(T-Q_z)/2+O(|z|^2T^2/d)$, and the other terms are $O(k|z|^2T/d)$.
+Cauchy's estimate yields $|P_j(t)|\le e^{CT/L} r^{-j}$.
+
+We claim the following pointwise bound, without a restriction on $t$,
+\begin{equation}\label{resid}
+ \left|f_M(t)-N_M f^{\otimes k}(t)\sum_{j<m}P_j(t)\right|
+ \le C^k e^{-T/2+(\delta/2+C/L)T}\,r^{-m}.
+\end{equation}
+If $r\ge2$, the series is valid at $1$ and the remainder there is at most
+$2e^{CT/L} r^{-m}$. Use $f^{\otimes k}\le C^k e^{-T/2+3T/(2d)}$.
+If $r<2$, bound the polynomial sum by
+$m2^m e^{CT/L}r^{-m}$ using $r^{m-j}\le2^m$ for $j<m$. By \eqref{density} and $M\preceq(1+\delta)I_k$,
+\[
+ f_M(t)\le C^k\exp\left(-\frac{1-(k+2)/d}{2(1+\delta)}\,T\right)
+    \le C^k e^{-T/2+(\delta/2+C/L)T},
+\]
+since $k/d=O(L^{-2})$. Now $1\le2^m r^{-m}$, proving \eqref{resid} also
+in this case. In particular the argument never extends the density formula
+as a positive power beyond its spherical support.
+
+\paragraph{Integrating the remainder}
+Using $\sqrt{L(k+T)/d}=L\sqrt{k/d}\sqrt{(k+T)/(kL)}$ and $m=k/2$ gives
+\[
+ r^{-m}\le \big[L(\delta+\sqrt{k/d})\big]^m
+            \left(1+\sqrt{\frac{k+T}{kL}}\right)^m
+ \le C^k e^{T/L}\big[L(\delta+\sqrt{k/d})\big]^m.
+\]
+The last inequality follows from $\log(1+\sqrt x)\le1+x$.
+For each fixed $C_0$ and $\delta\le1/4$, \eqref{tails} and the normal
+tail bounds give, for all large $L$,
+\begin{equation}\label{tilt}
+ \int_{\R}|B(s)| e^{-(1-\delta-C_0/L)s^2/2}\,\dd s
+ \le C\left(1+\frac{\Qb(u\sqrt{1-\delta-C_0/L})}{p}\right)
+ \le C e^{C L\delta}.
+\end{equation}
+Multiply \eqref{resid} by $\prod B(t_i)$, use \eqref{cancel} to remove
+the polynomial part under integration, and apply \eqref{tilt} separately to
+each coordinate. This proves \eqref{pointwise}.
+
+\subsection{Random centers}
+For independent uniform centers we have, for $0<t\le1$,
+\begin{equation}\label{gram}
+ \Prob(\delta>t)\le 2\exp(Ck-cdt^2).
+\end{equation}
+Indeed, take a $d\times k$ matrix $Y$ of independent $N(0,1/d)$ entries.
+For every fixed unit vector $v$, $d\|Y v\|^2$ has the $\chi^2_d$ law.
+Its tail bound at relative error $t/8$ and a $1/4$-net of size at most $9^k$
+give $\|Y^\top Y-I_k\|_{\op}\le t/4$ outside the stated probability.
+Normalizing the columns gives $\delta\le(t/2)/(1-t/4)\le t$.
+
+Put $\delta_0=\delta\ind_{\{\delta\le1/4\}}$. By integration of \eqref{gram},
+\begin{equation}\label{grammom}
+ \|\delta_0\|_s\le C\sqrt{s/d}\quad(s\ge k),\qquad
+ \E e^{v\delta_0}\le \exp(C k+C v^2/d)\quad(v\ge0).
+\end{equation}
+For the first estimate integrate $2se^{Ck}t^{s-1}e^{-cdt^2}$ and take
+$s$th roots. For the second integrate $2ve^{Ck}e^{vt-cdt^2}$ and complete
+the square.
+
+Apply Cauchy--Schwarz to \eqref{pointwise} raised to power $q$.
+The polynomial factor uses $s=2mq=kq$. The exponential factor uses
+$v=CkqL$, for which $v^2/d=O_A(kq)$. Therefore
+\[
+ \|T_k1\,\ind_{\{\delta\le1/4\}}\|_q
+    \le C_A^k\left(L\sqrt{kq/d}\right)^{k/2}.
+\]
+On $\delta>1/4$ use $|T_k1|\le p^{-k}$. Its $q$th moment on this event is
+at most $2\exp(kqL+Ck-cd)\le e^{-c'd}$, since $kqL=O_A(d/L)$.
+Taking $q$th roots gives the same bound as above, using
+$e^{-c'x}\le C x^{-1/4}$ at $x=d/(kq)$.
+This finishes the even-$k$ estimate. Equation~\eqref{swapbound} now
+proves Lemma~\ref{lem:mom}. \hfill$\square$
+
+\section{Triangles and detection}\label{sec:pairs}
+Return to the full range \eqref{regime}. Put
+\begin{equation}\label{signals}
+ t=\ip{X_1}{X_2},\qquad H(t)=T_2 1(X_1,X_2),\qquad
+ b=\frac{\E_P Z}{\mu}-1,\qquad \eta=\sqrt{L^3/d}.
+\end{equation}
+By rotation invariance the two-cap probability depends only on $t$.
+Write it as $C(t)=p^2(1+H(t))$. Then
+\begin{equation}\label{betadef}
+ \E H(t)=0,\qquad b=\E[H(t)\mid t\ge\tau].
+\end{equation}
+We also write $H(x,y)=H(\ip{x}{y})$ for two unit vectors.
+
+\begin{lemma}[Triangle excess]\label{lem:pair}
+If $d\ge c_0L^3$ for fixed $c_0>0$, then
+\begin{equation}\label{edge}
+ b=e^{\sqrt8\,\eta}-1+o(\eta),\qquad
+ \E[(H(t)-b)^2\mid t\ge\tau]=o(\eta^2).
+\end{equation}
+In particular $b\asymp\eta$. If $d\ll L^3$, then $b\to\infty$.
+\end{lemma}
+\begin{proof}
+Suppose first that $d\ge c_0L^3$. By Lemma~\ref{lem:mom},
+\begin{equation}\label{Hmom}
+ \|H\|_2=O(L/\sqrt d)=o(\eta),\qquad
+ \|H\|_{2L}=O(\eta).
+\end{equation}
+Let $u=\sqrt d\,\tau$. In the plane of the two cap centers the
+projection of a uniform point, scaled by $\sqrt d$, has uniform angle
+independent of its radius $r$, with
+$\Prob(r\ge x)=(1-x^2/d)_+^{(d-2)/2}$ for $x\ge0$.
+For $r\ge u$ the angle in both caps has length
+$(2\arccos(u/r)-\arccos t)_+$. For $r<u$ the intersection is empty.
+Differentiating gives
+\begin{equation}\label{Hprime}
+ C'(t)=\frac{1}{2\pi\sqrt{1-t^2}}
+       \left(1-\frac{2u^2}{d(1+t)}\right)_+^{(d-2)/2},\qquad -1<t<1 .
+\end{equation}
+Indeed, the derivative of the angular length is nonzero precisely
+when $r>u\sqrt{2/(1+t)}$, up to a null event, and is locally bounded
+in $t$. Thus $H$ is nondecreasing and symmetry of $t$ gives
+$|H(0)|\le\sqrt2\|H\|_2=o(\eta)$.
+
+For $0\le t\le2\tau$, the logarithm of the power in \eqref{Hprime} is
+$-u^2+u^2t+O(u^4/d)$ and $u^4/d=o(1)$. Dividing by $p^2$ and using
+\eqref{tails} gives $H'(t)=(1+o(1))u^2 e^{u^2t}$ uniformly.
+Since $u^2\tau=d\tau^3\sim\sqrt8\,\eta=O(1)$, integration yields
+$H(\tau)=e^{\sqrt8\,\eta}-1+o(\eta)$.
+
+Conditional on $t\ge\tau$, we have $t/\tau\to1$ in probability.
+Indeed shifting the density proportional to $(1-t^2)^{(d-3)/2}$
+gives $\Prob(t\ge\tau+y\mid t\ge\tau)\le e^{-(d-3)\tau y}$ for $y\ge0$.
+The derivative estimate now gives
+$(H(t)-H(\tau))/\eta\to0$ in conditional probability.
+This also holds in conditional $L^2$, since by H\"older and \eqref{Hmom}
+\[
+ \|H(t)\|_{L^4(t\mid t\ge\tau)}
+ \le p^{-1/(2L)}\|H\|_{2L}=O(\eta).
+\]
+Taking the conditional mean and variance proves \eqref{edge}.
+
+\paragraph{Below the logarithmic scale}
+Suppose $d\ll L^3$. Denote by $\bar F_d$ the upper tail of an unscaled
+coordinate on $\Sph^{d-1}$. Given that vertices 2 and 3 are adjacent to 1,
+let $s,t\ge\tau$ be their coordinates along $X_1$. Their remaining directions
+are independent uniform points in $X_1^\perp$. The threshold for the inner
+product of those directions is
+\[
+ \frac{\tau-st}{\sqrt{(1-s^2)(1-t^2)}}\le\frac{\tau}{1+\tau},
+\]
+since the derivative in $s$ has the sign of $s\tau-t\le0$, and similarly
+for $t$. The coordinate tail at a
+positive threshold decreases with dimension, by the normalized Gaussian
+representation. Thus
+\[
+ 1+b\ge
+ \frac{\bar F_{d-1}(\tau/(1+\tau))}{p}
+ \ge\frac{\bar F_d(\tau/(1+\tau))}{\bar F_d(\tau)}.
+\]
+For bounded $d$ the numerator is bounded below by $\bar F_d(1/2)>0$.
+For $d\to\infty$, shift the density from $s\ge\tau$ to
+$s-(\tau-\tau/(1+\tau))$. Its ratio to the original is at least
+$\exp((d-3)(\tau^2-(\tau/(1+\tau))^2)/2)$ by the logarithmic derivative.
+This diverges if $d\tau^3\to\infty$. When $\tau\ge1/2$ this is immediate.
+When $\tau<1/2$, integration on $[\tau,\tau+1/\sqrt d]$ gives
+$p\ge c\exp(-C(d\tau^2+1))$, using the coordinate density and its normalizer
+of order $\sqrt d$. Hence $d\tau^2\gtrsim L$ and
+$d\tau^3\gtrsim L^{3/2}/\sqrt d\to\infty$. These cases cover every subsequence.
+\end{proof}
+
+\paragraph{Covariance for triangles sharing an edge}
+Write $T_{ijk}=(A_{ij}-p)(A_{ik}-p)(A_{jk}-p)$, so that
+$\tri=\sum_{i<j<k}T_{ijk}$.
+Under either law distinct edges are pairwise independent. For $P$, condition
+on their common endpoint when they meet. It follows that
+$\E_P\tri=\mu b$, $\E_Q\tri=0$ and $\Var_Q\tri=\mu(1-p)^3$.
+Under $P$, two triangles sharing only one vertex are independent by rotational
+invariance conditional on that vertex. For a shared edge we have the exact
+identity
+\begin{equation}\label{cov}
+ \Cov_P(T_{123},T_{124})
+   =p^4\Var\big((A_{12}-p)H(t)\big).
+\end{equation}
+Indeed the two summands are independent conditional on $(X_1,X_2)$,
+with the same conditional mean $p^2(A_{12}-p)H(t)$.
+
+\begin{remark}[Conditioning on a shared edge]\label{rem:conditioning}
+In the calculation from (23) to (25) in the proof of
+\cite[Lemma~A.1]{LMSY22}, the two centered products completing an edge are
+treated as conditionally independent given its indicator. Conditional
+on $A_{12}=1$, the covariance of $(A_{13}-p)(A_{23}-p)$ and
+$(A_{14}-p)(A_{24}-p)$ is in fact
+$\Var(C(t)\mid t\ge\tau)$. It is positive for $d\ge c_0 L^3$ and
+large $n$, since \eqref{Hprime} gives $C'(t)>0$ near $\tau$.
+Conditioning on both endpoint positions in \eqref{cov} retains this
+variation and suffices for the stated detection bound.
+\end{remark}
+
+Since $(A_{ij}-p)^2\le A_{ij}+p^2$, expansion gives
+$\E_P T_{123}^2\le Cp^3(1+b)$ for large $n$.
+For $d\ge c_0 L^3$, Lemma~\ref{lem:pair} and $\E H^2=O(L^2/d)$ bound
+\eqref{cov} by $C p^5\eta^2$. For $d\ll L^3$, use $0\le1+H\le1/p$ and
+\eqref{betadef} to bound $\E[H^2\mid t\ge\tau]\le C(1+b)/p$ and
+$\E H^2\le 1/p$. Thus
+\begin{equation}\label{signedvar}
+ \Var_P\tri\le C\mu(1+b)+
+ \begin{cases}
+  C n^4 p^5\eta^2 & d\ge c_0 L^3,\\
+  C n^4 p^4(1+b) & d\ll L^3 .
+ \end{cases}
+\end{equation}
+
+\begin{proof}[Detection in Theorem~\ref{thm:main}]
+If $d\ll d_*$ and $d\ge c_0 L^3$, divide \eqref{signedvar} by
+$(\mu b)^2$. The result is $O(d/d_*+1/(n^2p))=o(1)$ since
+$b\asymp\eta=O(1)$. For $d\ll L^3$ it is
+$O((\lambda^{-3}+\lambda^{-2})(1+b)/b^2)=o(1)$ as
+$b\to\infty$. These two cases suffice by subsequences.
+The variance under $Q$ is also $o((\mu b)^2)$. Thresholding $\tri$ at
+$\mu b/2$ gives vanishing error probabilities by Chebyshev's inequality.
+\end{proof}
+
+\section{The conditional row and the posterior recursion}\label{sec:close}
+From now on $d\gtrsim d_*$. Put
+\begin{equation}\label{scales}
+ \omega=\lambda\eta,\qquad
+ \lambda\omega^2=d_*/d=O(1),\qquad \omega=O(1).
+\end{equation}
+Thus $d\gtrsim L^3$. Constants may depend on the positive lower bounds
+for $d/d_*$ and $\lambda$. Expectations over positions use the product
+law. A graph in a conditioning statement denotes its edge $\sigma$-field.
+
+\subsection{The posterior quantities}
+Write $G_{-v}$ for the graph induced by all vertices except $v$. For
+a nonempty $V\subseteq[n]$ and $v\in V$, write $s=|V|$ and
+$w=X_{V\setminus\{v\}}$. Let $D=D(X_v,w)$ range over measurable
+functions bounded by one and centered in the marked argument $X_v$.
+We require that, for almost every $w$,
+\begin{equation}\label{sectionnorm}
+ \int D(z,w)\,\dd\sigma(z)=0,\qquad
+ \left(\int D(z,w)^2\,\dd\sigma(z)\right)^{1/2}\le r,\qquad
+ r=L^{-1/8}.
+\end{equation}
+The exterior observation
+$\F_{v,V}=\sigma(G_{-v},(A_{vi})_{i\notin V})$
+omits the edges from $v$ to the other arguments of $D$. Define
+\begin{equation}\label{post}
+ \Gamma=\sup_{V,v,D}\frac{\E[\E[D\mid G]^2]}s,\qquad
+ \Xi=\sup_{V,v,D}\frac{\E[\E[D\mid\F_{v,V}]^2]}s .
+\end{equation}
+We place no other restriction on $s$.
+
+\begin{proposition}\label{prop:post}
+If $d\gtrsim d_*$, then $\Gamma=O(p)$ and $\Xi=o(p)$.
+\end{proposition}
+
+The two estimates play different roles. The first controls the
+conditional likelihood of a new row. The second will let us identify
+its leading term in the critical window. To relate them, put
+$J=(A_{vi})_{i\in V\setminus\{v\}}$ and $\F=\F_{v,V}$.
+Conditional on $\F$, $U=\E[D\mid G]$ is a function of $J$ taking
+values in $[-1,1]$. Approximating it by its value at $J=0$, or zero
+if this event is conditionally null, gives
+$\Var(U\mid\F)\le4\Prob(J\ne0\mid\F)$. Hence
+\begin{equation}\label{drop}
+ \E U^2\le\E[\E[D\mid\F]^2]+4(s-1)p,\qquad \Gamma\le\Xi+4p.
+\end{equation}
+
+\subsection{Expanding the row}
+For $I\subseteq[n]\setminus\{v\}$ write $Y_I=(A_{vi})_{i\in I}$ and
+$Q_I=\Ber(p)^{\otimes I}$. The unconditional row law is exactly $Q_I$
+by the forest property. We consider two choices of the integrand.
+For $D$ as in \eqref{sectionnorm} take $I=V^c$ and set $\alpha=r$.
+For $D=1$ take $V=\{v\}$, any $I\subseteq[n]\setminus\{v\}$ and
+$\alpha=1$. In either case put
+\[
+ r_D(y)=\frac{\E[D\ind_{\{Y_I=y\}}\mid G_{-v}]}{Q_I(y)},\qquad
+ \Lambda_{v,I}=r_1.
+\]
+Thus $\Lambda_{v,I}$ is the conditional row likelihood relative to $Q_I$.
+
+Write $\rho=p/(1-p)$, $\psi(y_i)=(y_i-p)/\sqrt{p(1-p)}$, and
+$\psi_S=\prod_{i\in S}\psi(y_i)$. These products form an orthonormal
+basis under $Q_I$. Set $\bar D=0$ for centered $D$ and $\bar D=1$
+for $D=1$. Then
+\begin{align}
+ r_D-\bar D&=\sum_{\emptyset\ne S\subseteq I}\rho^{|S|/2}
+             \E[F_S\mid G_{-v}]\psi_S,\label{rowfourier}\\
+ F_S&=\int D(z,w)\prod_{i\in S}B_{X_i}(z)\,\dd\sigma(z).\notag
+\end{align}
+Indeed, the coefficient is $\E[D\psi_S(Y_I)\mid G_{-v}]$, and
+$\psi(A_{vi})=\sqrt\rho\, B_{X_i}(X_v)$. Integrate out the independent
+point $X_v$. Each $F_S$ is centered in every $X_i$ for $i\in S$.
+For $D=1$ the first level vanishes and $F_{\{i,j\}}=H(X_i,X_j)$.
+
+We restrict to rows of typical degree. Put $R=\lceil L+d/L^2\rceil$ and
+$\T_I=\{y:\sum_{i\in I}y_i\le R\}$. We will bound
+\begin{equation}\label{Delta}
+ \Delta=\max_{v,I}\E\int_{\T_I}(\Lambda_{v,I}-1)^2\,\dd Q_I .
+\end{equation}
+Since $R\gtrsim(1+\lambda^3)L$, we have $R/\lambda\to\infty$ and
+$R\gtrsim\log n=L+\log\lambda$. Thus for every fixed $C$,
+\begin{equation}\label{tailsmall}
+ Q_I(\T_I^c)+\sum_{k>R}\frac{(C\lambda)^k}{k!}\le n^{-10}
+\end{equation}
+for large $n$, by the binomial tail bound and $k!\ge(k/e)^k$.
+
+\subsection{Low Fourier levels}
+To apply \eqref{post} to \eqref{rowfourier}, we approximate $F_S$ by a
+multiple of a function satisfying \eqref{sectionnorm} with a new mark.
+Fix $1\le k=|S|\le R$ and $i\in S$. Let $J_i=(\E_i F_S^2)^{1/2}$,
+where $\E_i$ integrates only $X_i$. Take
+\[
+ q=2+2\lceil L/k\rceil,\qquad
+ a_k=\left(C L\sqrt{\frac{k+L}{d}}\right)^{k/2}.
+\]
+Then $k(q-2)\ge2L$ and $kq=O(k+L)=O(d/L^2)$.
+
+\begin{lemma}\label{lem:clip}
+For a sufficiently large constant $C$ and almost every fixed $w$,
+\begin{equation}\label{twonorm}
+ \|F_S\|_q\le\alpha a_k,\qquad
+ \|J_i\|_q\le (k+L)^{-1/4}a_k\le r^2 a_k .
+\end{equation}
+Consequently there is a function $D_i$ of the $s-1+k$ positions
+indexed by $(V\setminus\{v\})\cup S$, bounded by one and satisfying
+\eqref{sectionnorm} with mark $i$, such that
+\begin{equation}\label{clip}
+ \|F_S-2e^k\alpha a_k D_i\|_2^2\le 2\alpha^2 a_k^2p^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first estimate follows from \eqref{swapbound} and Lemma~\ref{lem:mom}.
+For the second, use $q/2$ independent copies of $X_i$ to expand
+$(\E_i F_S^2)^{q/2}$. The other $k-1$ centers are common to all copies.
+With $q$ independent uniform points $z_a$, Fubini gives
+\[
+ \E J_i^q=
+ \E\left[\prod_{a=1}^q D(z_a,w)
+    \prod_{a=1}^{q/2} H(z_{2a-1},z_{2a})\,
+    (T_q1(z_1,\ldots,z_q))^{k-1}\right].
+\]
+Indeed each paired center supplies a factor $H$ and each common center
+supplies a factor $T_q1$. Drop the $D$ factors in absolute value and
+apply Cauchy--Schwarz. Since the pairs are disjoint, \eqref{Hmom} and
+Lemma~\ref{lem:mom} give, for $k\ge2$,
+\[
+ \|J_i\|_q\le\|H\|_2^{1/2}\|T_q1\|_{2(k-1)}^{(k-1)/q}
+ \le (C_1 L/\sqrt d)^{1/2}
+      \left(C_1 L\sqrt{(k+L)/d}\right)^{(k-1)/2}.
+\]
+For $k=1$ the same argument gives $\|J_i\|_q\le\|H\|_2^{1/2}$.
+This proves \eqref{twonorm}.
+
+Clip $F_S$ to $[-B,B]$ with $B=e^k\alpha a_k$, then set the result
+to zero when $J_i>r B$. The squared error is at most
+\[
+ B^{2-q}\E|F_S|^q+(r B)^{2-q}\E J_i^q
+ \le 2\alpha^2a_k^2 e^{-k(q-2)}
+ \le 2\alpha^2a_k^2 p^2,
+\]
+since $r^2\le r\alpha$. The clipped function is bounded by $B$ and
+has conditional $L^2$ norm at most $r B$ in $X_i$. Subtract its mean
+in $X_i$. This projection fixes $F_S$ and cannot increase the $L^2$
+error. The result is bounded by $2B$ with conditional norm at most
+$r B$. Divide by $2B$ to obtain $D_i$.
+\end{proof}
+
+As $G_{-v}$ is contained in $G$, \eqref{post} and \eqref{clip} yield
+\[
+ \E[\E[F_S\mid G_{-v}]^2]\le
+ C^k\alpha^2 a_k^2\big((s-1+k)\Gamma+p^2\big).
+\]
+Using $s-1+k\le sk$, $\binom{|I|}k\rho^k\le(2\lambda)^k/k!$ and
+$k+L\le2kL$, the sum of the expected squared coefficients at level
+$k$ in \eqref{rowfourier} is at most
+\begin{equation}\label{level}
+ s\alpha^2 k(\Gamma+p^2)
+ \left(\frac{C\lambda L\sqrt{(k+L)/d}}{k}\right)^k
+ \le s\alpha^2 k(\Gamma+p^2)
+           \left(\frac{C\omega}{\sqrt k}\right)^k.
+\end{equation}
+Since $\omega$ is bounded, the sum starting at any fixed level $j$
+is $O_j(s\alpha^2\omega^j(\Gamma+p^2))$. The same holds with $k$
+in front replaced by any fixed power of $k$.
+
+\subsection{The restricted tail}
+For the sum $V_{>R}$ over $|S|>R$ in \eqref{rowfourier} we claim
+\begin{equation}\label{high}
+ \E\int_{\T_I}V_{>R}^2\,\dd Q_I\le n^{-10} .
+\end{equation}
+For each $y$, apply conditional Jensen to the whole sum to remove the
+conditioning from the coefficients, replacing $\E[F_S\mid G_{-v}]$ by
+$F_S$ in the upper bound. Cross terms then vanish on averaging the latent
+points. If $S\ne S'$, any variable in their symmetric difference occurs in
+only one function and integrates to zero there. This argument holds even
+after restricting the row to $\T_I$.
+
+For $|S|=k>R$, tilting $Q_I$ by $\psi_S^2$ changes the coordinates in $S$ to
+independent $\Ber(1-p)$ variables. At least $k-R$ must be zero, so
+\[
+ \int_{\T_I}\psi_S^2\,\dd Q_I\le 2^k p^{k-R}.
+\]
+Recall that $H=T_2 1$ is the two-cap probability divided by $p^2$
+minus one, so $|H|\le p^{-1}$. Using two independent points $z,z'$ in the
+integral defining $F_S$ and averaging the $X_i$ for $i\in S$ gives
+\[
+ \E F_S^2
+ =\E[D(z,w)D(z',w)H(z,z')^k]
+ \le p^{-(k-R)}\E|H(z,z')|^R\le p^{-(k-R)} C^R.
+\]
+For the last step apply Lemma~\ref{lem:mom} with $k=2,q=R$, using
+$L\sqrt{R/d}=O(1)$. The powers of $p$ cancel. Summing the diagonal terms
+with weights $\binom{|I|}k \rho^k$ gives \eqref{high} by \eqref{tailsmall}.
+
+\subsection{Closing the recursion}
+\begin{proof}[Proof of Proposition~\ref{prop:post}]
+For the sum over $1\le k\le R$, extend the integration to the
+whole row cube and use Parseval. Combine \eqref{level} and \eqref{high}
+using $(x+y)^2\le2x^2+2y^2$. Since the first level vanishes for $D=1$,
+\begin{align}
+ \Delta&\le C\omega^2(\Gamma+p^2)+2n^{-10},\label{deltabound}\\
+ \E\int_{\T_I}r_D^2\,\dd Q_I
+ &\le Csr^2\omega(\Gamma+p^2)+2n^{-10}
+       \qquad\text{for centered }D.\label{numbound}
+\end{align}
+
+Take a centered $D$, $I=V^c$ and $\Lambda=\Lambda_{v,I}$. Bayes' rule
+gives $\E[D\mid\F_{v,V}]=r_D(Y_I)/\Lambda(Y_I)$ almost surely.
+On $\T_I^c$ and on $\Lambda<r$, bound the posterior by one.
+For large $n$, $r<1/2$, so
+\[
+ \E\int_{\T_I\cap\{\Lambda<r\}}\Lambda\,\dd Q_I
+      \le 4r\Delta .
+\]
+Elsewhere the squared posterior integrated against the true row law
+has integrand $r_D^2/\Lambda\le r_D^2/r$ relative to $Q_I$. It follows that
+\begin{align*}
+ \E[\E[D\mid\F_{v,V}]^2]
+ &\le n^{-10}+4r\Delta+r^{-1}\E\int_{\T_I}r_D^2\,\dd Q_I,\\
+ \Xi&\le Cr(\omega+\omega^2)(\Gamma+p^2)+Cn^{-10}/r .
+\end{align*}
+In the second line we used \eqref{deltabound}--\eqref{numbound} and
+divided by $s$. Since $\omega=O(1)$ and $r\to0$, substituting
+$\Gamma\le4p+\Xi$ from \eqref{drop} gives $\Xi=o(p)$, then
+$\Gamma=O(p)$.
+\end{proof}
+
+\begin{proof}[Impossibility in Theorem~\ref{thm:main}]
+Write $h(x)=x\log x-x+1$ with $h(0)=1$. The expected conditional
+divergence of $Y_I$ given $G_{-v}$ is $\E\int h(\Lambda_{v,I})\,\dd Q_I$.
+On $\T_I$ use $h(x)\le(x-1)^2$. Elsewhere use
+$h(\Lambda_{v,I})\le1+nL\Lambda_{v,I}$, since $\Lambda_{v,I}\le p^{-|I|}$.
+As $\E\Lambda_{v,I}(y)=1$ for every $y$, this gives an upper bound of
+$\Delta+(1+nL)n^{-10}$.
+
+Reveal the vertices in order. At vertex $v$ the observed past is the
+graph induced by $I=[v-1]$, so its conditional row likelihood is the
+conditional expectation of $\Lambda_{v,I}$ given that graph. Apply
+Jensen and the chain rule for relative entropy. By \eqref{deltabound}
+and Proposition~\ref{prop:post},
+\[
+ \KL(P\|Q)\le n\big(\Delta+(1+nL)n^{-10}\big)
+          \le Cnp\,\omega^2+o(1)=C d_*/d+o(1).
+\]
+This tends to zero when $d\gg d_*$. Pinsker's inequality gives the
+claim for total variation.
+\end{proof}
+
+\section{The critical window}\label{sec:window}
+We prove Theorem~\ref{thm:window}. Assume throughout this section that
+$d/d_*\to a\in(0,\infty)$, so $p\omega^2\asymp 1/n$. The first step
+identifies the part of the conditional row likelihood that contributes
+to the limit.
+
+\subsection{Isolated vertices and the triangle term}
+For a proposed row $y$ from $v$ to $I$ define
+\[
+ S_I(y)=\sum_{\{i,j\}\subseteq I}(A_{ij}-p)(y_i-p)(y_j-p),\qquad
+ W_I(y)=\sum_{\{i,j\}\subseteq I} A_{ij}y_i y_j .
+\]
+The sums are over unordered pairs. When $I$ is the set of earlier
+vertices, these are the increments of $\tri$ and $Z$.
+
+\begin{proposition}\label{prop:approx}
+Uniformly in $v,I$,
+\begin{equation}\label{rowapprox}
+ \E\int_{\T_I}(\Lambda_{v,I}-1-bS_I)^2\,\dd Q_I=o(1/n).
+\end{equation}
+If $\lambda$ is bounded, the same holds with $W_I$ in place of $S_I$.
+Both assertions remain valid when the past is reduced to the graph
+induced by $I$.
+\end{proposition}
+\begin{proof}
+Suppose $D$ is admissible in \eqref{post} with arguments $V$ and
+mark $v$. Let $\mathcal I_v$ be the event that $v$ is isolated in
+the graph induced by $V$. On this event all the omitted edges are
+zero, so
+\[
+ |\E[D\mid G]-\E[D\mid\F_{v,V}]|
+ \le 2\Prob(\mathcal I_v^c\mid\F_{v,V}).
+\]
+For each $i\in V\setminus\{v\}$, the function $A_{vi}-p$ satisfies
+\eqref{sectionnorm} on $\{v,i\}$ since $\sqrt p\le r$. As
+$\F_{v,V}\subseteq\F_{v,\{v,i\}}$,
+\[
+ \E[\Prob(A_{vi}=1\mid\F_{v,V})^2]\le p^2+2\Xi=o(p)
+\]
+by Proposition~\ref{prop:post}. By a union bound and Cauchy--Schwarz,
+$\E[\Prob(\mathcal I_v^c\mid\F_{v,V})^2]\le(s-1)^2 o(p)$. Thus
+\begin{equation}\label{isolated}
+ \E[\ind_{\mathcal I_v}\E[D\mid G]^2]\le 2s\Xi+8(s-1)^2 o(p)=s^2 o(p)
+\end{equation}
+uniformly in $V,v,D$.
+
+Now take $F_S=T_k1$ in the row expansion for $\Lambda_{v,I}$, where
+$2\le k=|S|\le R$. For any $i\in S$, apply Lemma~\ref{lem:clip} with
+mark $i$, followed by \eqref{isolated} on $V=S$. Thus
+\[
+ \E[\ind_{\{i\text{ isolated in }S\}}\E[F_S\mid G]^2]
+      \le C^k a_k^2 k^2 o(p).
+\]
+For $k\ge3$ choose any three vertices of $S$. If none is isolated,
+at least two distinct edges are present within $S$. By pairwise
+independence this event has probability at most $k^4p^2$.
+On it use \eqref{clip} with any one mark and $|D_i|\le1$. Consequently
+\[
+ \E[\E[F_S\mid G]^2]\le C^k a_k^2 k^4 o(p),\qquad 3\le k\le R .
+\]
+Conditioning on $G_{-v}$ can only decrease the squared norm. Summing
+as in \eqref{level}, these levels cost $o(p)\omega^3=o(1/n)$.
+
+For $S=\{i,j\}$ the isolated event is $A_{ij}=0$. Since $a_2=O(\eta)$,
+its contribution to the squared posterior of $H(X_i,X_j)$ is $o(p\eta^2)$.
+On $A_{ij}=1$ the posterior differs from $b$ by $o(\eta)$ in conditional
+$L^2$ by Jensen and \eqref{edge}. Therefore
+\[
+ \E\!\left[\big(\E[H(X_i,X_j)\mid G_{-v}]
+               -b(1-p)^2(A_{ij}-p)\big)^2\right]=o(p\eta^2).
+\]
+Here $b(1-p)^2(A_{ij}-p)$ differs from $bA_{ij}$ by $O(p\eta)$
+and is $G_{-v}$-measurable. Multiplying it by $\rho$ gives
+$bp(1-p)(A_{ij}-p)$, the coefficient of $\psi_{\{i,j\}}$ in $bS_I$.
+The squared errors sum to $\binom{|I|}2\rho^2 o(p\eta^2)=o(1/n)$. Parseval for the low levels
+and \eqref{high} prove \eqref{rowapprox}.
+
+For bounded $\lambda$, write
+\[
+ S_I-W_I=\sum_{\{i,j\}\subseteq I}
+       (A_{ij}-p)(p^2-p(y_i+y_j))-p\binom{\sum_{i\in I}y_i}2.
+\]
+The first term has squared norm $O(n^2p^4)$ under the product of the
+old graph law and $Q_I$, by pairwise independence of the old edges.
+The second has squared norm $O(p^2)$ by binomial moments. Both are
+$o(1/n)$, and $b=O(1)$. Finally $S_I,W_I$ use only the past induced
+by $I$, so Jensen gives the last assertion.
+\end{proof}
+
+\subsection{An entropy bound attained by the triangle statistic}
+Put
+\begin{equation}\label{score}
+ \theta=\log(1+b),\qquad F=\theta\tri-\mu(b-\theta).
+\end{equation}
+We claim
+\begin{equation}\label{saturation}
+ \KL(P\|Q)\le\E_P F+o(1),\qquad \E_P F^2=O(1).
+\end{equation}
+Indeed $\E_P F=\mu((1+b)\theta-b)=O(\mu\eta^2)=O(1)$.
+The second assertion follows from \eqref{signedvar}, since
+$n^4p^5\eta^2=O(\mu\lambda p\eta^2)=O(\mu)$ and $\theta=O(\eta)$.
+
+For the first assertion, reveal vertices in order as before. At the
+step adding vertex $m+1$ take $I=[m]$ and denote the conditional row
+likelihood given the graph on $I$ by $\Lambda_m$. Write $S_m,W_m$
+for the two row statistics. In this subsection $\ang{f}_m$ denotes
+expectation over the geometric past and an independent proposed row
+with law $Q_I$. Thus
+\[
+ \KL(P\|Q)=\sum_{m=1}^{n-1}\ang{h(\Lambda_m)}_m .
+\]
+The total contribution outside $\T_I$ is $o(1)$ as in the proof of
+Theorem~\ref{thm:main}. The same holds for functions bounded by $C n^4$
+integrated there with weight $1$ or $\Lambda_m$, by \eqref{tailsmall}
+and the unconditional row law.
+
+\paragraph{Bounded $\lambda$}
+For $x\ge0$, $s>0$ we have
+$h(x)=x\log s-s+1+s h(x/s)$. Take $s=1+bW_m$. Since $W_m$ is a
+nonnegative integer, $1\le s\le (1+b)^{W_m}$. Using $h(t)\le(t-1)^2$ gives
+\[
+ h(\Lambda_m)\le\theta\Lambda_m W_m-bW_m+(\Lambda_m-1-bW_m)^2 .
+\]
+Apply this on $\T_I$ and sum. The squared errors contribute $o(1)$ by
+Proposition~\ref{prop:approx}. Restore the first two terms to the full
+cube. Counting each triangle at its last vertex gives
+$\sum_m\ang{\Lambda_m W_m}_m=\E_P Z$ and $\sum_m\ang{W_m}_m=\mu$.
+Hence $\KL(P\|Q)\le\theta\E_P Z-\mu b+o(1)=\E_P F+o(1)$.
+
+\paragraph{Diverging $\lambda$}
+Put $U_m=bS_m$. By row orthogonality,
+\begin{equation}\label{sumvar}
+ \sum_m\ang{U_m^2}_m=\mu b^2(1-p)^3=O(1).
+\end{equation}
+We also have $\sum_m\ang{U_m^4}_m=o(1)$. In the expansion into four
+old edges with repetitions, every vertex must occur at least twice
+for a nonzero mean of the centered row factors. Thus the number $j$
+of vertices is two, three or four. The row factors cost at most
+$(2p)^j$ in absolute expectation. Among the old edges, keep one absolute
+centered factor when $j=2$, and two distinct ones when $j\ge3$, bounding
+all others by one. By pairwise independence their costs are at most
+$2p$ and $4p^2$, respectively. Therefore
+\[
+ \sum_m\ang{U_m^4}_m
+ \le C n b^4\big[p\lambda^2+p^2(\lambda^3+\lambda^4)\big]=o(1),
+\]
+since $b=O(\eta)=O(\lambda^{-3/2})$. By Cauchy--Schwarz the sum of
+the absolute third moments also vanishes.
+
+For $x\ge-1$ and $u'\in\R$,
+\[
+ |h(1+x)-x^2/2|\le C x^2\min(1,|x|)
+       \le C\big(|u'|^3+(x-u')^2\big).
+\]
+Use Taylor's formula near zero for the first inequality, and split
+according to $|x|\le2|u'|$ for the second. Take $x=\Lambda_m-1$
+and $u'=U_m$. By Proposition~\ref{prop:approx}, the squared differences
+on the restricted rows sum to $o(1)$. Hence the sums of $x^2$ and
+$U_m^2$ there differ by $o(1)$ as well, by \eqref{sumvar} and
+Cauchy--Schwarz. We conclude that
+\[
+ \KL(P\|Q)=\tfrac12\mu b^2(1-p)^3+o(1)
+          =\mu((1+b)\theta-b)+o(1),
+\]
+since $b\to0$ and $\mu b^2=O(1)$. This proves \eqref{saturation}.
+
+\subsection{Identifying the limiting likelihood}
+We record the elementary reason why the upper bound in
+\eqref{saturation} suffices. Suppose $F$ converges under $Q$ in law
+to a finite variable $F_\infty$ with $\E e^{F_\infty}=1$.
+For fixed $M>0$ let
+\[
+ \frac{\dd Q_M}{\dd Q}=\frac{e^{F\wedge M}}{K_M},
+ \qquad K_M=\E_Q e^{F\wedge M}.
+\]
+Then $K_M\to\E e^{F_\infty\wedge M}$, which increases to one as
+$M\to\infty$. By \eqref{saturation},
+\[
+ \KL(P\|Q_M)
+   =\KL(P\|Q)-\E_P(F\wedge M)+\log K_M
+   \le C/M+\log K_M+o(1).
+\]
+Consequently $\lim_{M\to\infty}\limsup_n\TV(P,Q_M)=0$ by Pinsker.
+Since this distance is half the $L^1(Q)$ distance of the two densities,
+tightness of $F$ under $Q$ gives $e^\ell-e^F\to0$ in $Q$-probability.
+Indeed, on $|F|\le A<M$ the difference between $e^F$ and
+$e^{F\wedge M}/K_M$ is at most $e^A|1-1/K_M|$.
+Thus $\ell=F+o_Q(1)$, as $e^F$ is bounded away from zero in probability.
+
+It follows that $e^\ell\Rightarrow e^{F_\infty}$ under $Q$.
+These nonnegative likelihoods and their limit have expectation one,
+so they are uniformly integrable by truncation. Therefore any
+$o_Q(1)$ error is also $o_P(1)$. For any statistic $V_n$ such that
+$(V_n,F)\Rightarrow(V,F_\infty)$ under $Q$, its limiting law under
+$P$ is given, for bounded continuous $f$, by
+\begin{equation}\label{tilting}
+ \lim_n\E_P f(V_n)=\E[e^{F_\infty}f(V)],\qquad
+ \lim_n\TV(P,Q)=\E(1-e^{F_\infty})_+ .
+\end{equation}
+The second identity uses $\TV(P,Q)=\E_Q(1-e^\ell)_+$.
+
+\paragraph{Poisson limit}
+Suppose $\lambda\to\lambda_0\in(0,\infty)$. Under $Q$,
+$Z\Rightarrow Y\sim\Poi(m)$ by factorial moments. In a fixed ordered
+list of distinct triangles, vertex-disjoint lists contribute $m^k+o(1)$
+to the $k$th factorial moment. Every other union has more edges than
+vertices, since some component contains two distinct cycles. Its
+contribution is $O(n^{-1})$, summed over the finitely many patterns.
+Expanding $Z$ in centered edges and using orthogonality gives
+\begin{equation}\label{countdiff}
+ \E_Q(Z-\mu-\tri)^2
+ =3\mu\big[p(1-p)^2+(n-2)p^2(1-p)\big]=o(1).
+\end{equation}
+The two terms come from the products of two adjacent centered edges
+and from single centered edges, respectively.
+
+By Lemma~\ref{lem:pair}, $\theta\to\vartheta$ and $b\to e^\vartheta-1$.
+Thus under $Q$,
+\[
+ (Z,F)\ \Longrightarrow\ (Y,\vartheta Y-m(e^\vartheta-1)).
+\]
+The second coordinate is the log likelihood of $\Poi(me^\vartheta)$
+relative to $\Poi(m)$ evaluated at $Y$. In particular its exponential
+has mean one. Equation~\eqref{tilting} gives the first part of
+Theorem~\ref{thm:window}.
+
+\paragraph{Gaussian limit}
+Suppose $\lambda\to\infty$. Under $Q$ we have
+$\tri/\sqrt\mu\Rightarrow N(0,1)$ by the method of moments.
+In the $k$th moment, a list of $k$ triangles contributes zero if an
+edge occurs only once. Otherwise, with $j$ vertices and $e$ distinct
+edges in the union, $j\le e\le3k/2$. The normalized contribution of
+each pattern is at most
+\[
+ C_k n^j p^e/\mu^{k/2}\le C'_k\lambda^{j-3k/2}p^{e-j}.
+\]
+Only $j=e=3k/2$ can survive. In that case every edge occurs twice
+and each component is unicyclic. Every edge belongs to a triangle,
+so each component is one triangle. For even $k$ each pairing of the
+$k$ positions therefore contributes $1+o(1)$, since the triangles
+in different pairs are vertex-disjoint and
+$\Var_Q\tri=\mu(1-p)^3$. For odd $k$ no such pattern exists.
+These are the moments of a standard normal.
+
+By \eqref{edge}, $\theta\sim b\sim\sqrt8\,\eta$, so
+$\mu\theta^2\to4/(3a)=v$ and $\mu(b-\theta)\to v/2$. Under $Q$,
+\[
+ (\tri/\sqrt\mu,F)\ \Longrightarrow\ (Y,\sqrt v\,Y-v/2),
+ \qquad Y\sim N(0,1).
+\]
+The second coordinate is the log likelihood of $N(\sqrt v,1)$ relative
+to $N(0,1)$. Equation~\eqref{tilting} gives the asserted normal limits.
+The normal densities cross at $\sqrt v/2$, giving distance
+$2\Phi(\sqrt v/2)-1$.
+
+In both cases, writing $\widehat\ell$ for the stated approximation,
+joint convergence gives $F-\widehat\ell=o_Q(1)$. Thus
+$\ell-\widehat\ell$ tends to zero in probability under both laws.
+On the event $D$ that the two tests disagree,
+$|\ell|\le|\ell-\widehat\ell|$. Hence the excess sum of errors
+$\E_Q[|e^\ell-1|\ind_D]$ tends to zero by uniform integrability,
+including in the case of a tie in the Poisson test. \hfill$\square$
+
+\paragraph{A graph interpretation of the Poisson limit}
+In case \textup{(i)}, start from $G(n,p)$ and independently add
+$N\sim\Poi(\nu)$ uniform triangles, sampled with replacement, where
+$\nu=m(e^\vartheta-1)$. Write $\widetilde Q$ for the resulting law.
+Then $\TV(P,\widetilde Q)\to0$. This gives the representation asked
+for in \cite{After42} at $p=(1+c n^{-1/3})/n$ for fixed $c\in\R$.
+
+Indeed, under $Q$ the expected number of pairs of triangles sharing
+an edge is $O(n^4p^5)=o(1)$. On a graph with no such pair, Poisson
+splitting gives
+\[
+ \frac{\dd\widetilde Q}{\dd Q}
+  =e^{-\nu}\left(1+p^{-3}(e^{\nu/\binom n3}-1)\right)^Z .
+\]
+Each triple has independent Poisson multiplicity with mean
+$\nu/\binom n3$. Only triangles already in the observed graph can have
+positive multiplicity, and forcing their disjoint edge sets contributes
+$p^{-3}$ per distinct triangle. The logarithm of the displayed density
+is $\vartheta Z-\nu+o_Q(1)$ since $\mu\to m$. The two densities relative
+to $Q$ thus differ by $o_Q(1)$, and each converges in law to the same
+mean-one variable. Uniform integrability gives convergence of their
+difference in $L^1(Q)$, as required.
+
+\bibliographystyle{alpha}
+\small
+\begin{thebibliography}{10}
+
+\bibitem{After42}
+After42.
+\newblock Can AI propose interesting research questions?
+\newblock \href{https://after42.org/research/can-ai-propose-interesting-research-questions/}{https://after42.org/research/can-ai-propose-interesting-research-questions/}.
+
+\bibitem{BBN20}
+M.~Brennan, G.~Bresler, and D.~Nagaraj.
+\newblock Phase transitions for detecting latent geometry in random graphs.
+\newblock \emph{Probability Theory and Related Fields}, 178:1215--1289, 2020.
+
+\bibitem{BDER16}
+S.~Bubeck, J.~Ding, R.~Eldan, and M.~Z.~R\'acz.
+\newblock Testing for high-dimensional geometry in random graphs.
+\newblock \emph{Random Structures \& Algorithms}, 49:503--532, 2016.
+
+\bibitem{DMSWX26a}
+H.~Du, C.~Mao, N.~Sun, Y.~Wu, and J.~Xu.
+\newblock  Resolution of the detection threshold conjecture for random geometric graphs in the $d>n$ regime. 
+\newblock arXiv preprint, arXiv:2607.02013.
+
+\bibitem{DMSWX26b}
+H.~Du, C.~Mao, N.~Sun, Y.~Wu, and J.~Xu.
+\newblock Sharp detection thresholds for random geometric graphs with polynomial average degrees. 
+\newblock arXiv preprint, arXiv:2610.08517.
+
+\bibitem{HMS26}
+Z.~Hunter, A.~Milojevi\'c, and B.~Sudakov.
+\newblock Distinguishability threshold for random geometric graphs.
+\newblock arXiv preprint, arXiv:2607.22480.
+
+\bibitem{LMSY22}
+S.~Liu, S.~Mohanty, T.~Schramm, and E.~Yang.
+\newblock Testing thresholds for high-dimensional sparse random geometric graphs.
+\newblock In \emph{Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing (STOC)}, pages 672--677. ACM, 2022.
+
+\bibitem{MW26}
+C.~Mao and T.~L.H.~Wee.
+\newblock Optimal detection of geometry in random graphs and kernel matrices at critical thresholds. 
+\newblock arXiv preprint, arXiv:2610.15272.
+
+\bibitem{MWX26}
+C.~Mao, Y.~Wu, and J.~Xu.
+\newblock Random geometric graphs with smooth kernels: sharp detection threshold and a spectral conjecture. 
+\newblock arXiv preprint, arXiv:2602.14998.
+
+\end{thebibliography}
+
+\end{document}
+
